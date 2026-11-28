@@ -108,6 +108,16 @@ home: `
           <ul id="veg-list" class="list-box"></ul>
         </div>
 
+        <div class="profile-section" aria-labelledby="notification-label">
+          <span id="notification-label" class="section-label">Notifications :</span>
+          <p id="notification-status" class="notification-status" role="status">Vérification de la disponibilité...</p>
+          <div class="notification-controls">
+            <button type="button" id="enable-notifications">Activer</button>
+            <button type="button" id="disable-notifications">Désactiver</button>
+            <button type="button" id="test-notification">Tester</button>
+          </div>
+        </div>
+
         <button type="submit" class="profile-btn">💾 Enregistrer</button>
       </form>
 

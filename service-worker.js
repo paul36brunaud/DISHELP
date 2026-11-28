@@ -1,4 +1,4 @@
-const CACHE_NAME = "dishelp-cache-v8";
+const CACHE_NAME = "dishelp-cache-v9";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -57,5 +57,19 @@ self.addEventListener("fetch", event => {
     } catch {
       return Response.error();
     }
+  })());
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const targetUrl = new URL(event.notification.data?.url || "./", self.registration.scope).href;
+
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windows) {
+      if ("navigate" in client) await client.navigate(targetUrl);
+      return client.focus();
+    }
+    return self.clients.openWindow(targetUrl);
   })());
 });
