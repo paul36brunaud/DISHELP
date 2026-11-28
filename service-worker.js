@@ -1,9 +1,9 @@
-const CACHE_NAME = "dishelp-cache-v13";
+const CACHE_NAME = "dishelp-cache-v18";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./pages/offline.html",
-  "./css/style.css",
+  "./css/style.css?v=17",
   "./js/app.js",
   "./js/database.js",
   "./js/pwa.js",

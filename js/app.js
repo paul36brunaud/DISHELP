@@ -155,7 +155,7 @@ function showPage(target, filter = null) {
     const isRecipePage = target === "recipes";
     navToggle.dataset.target = isRecipePage ? "home" : "recipes";
     navToggle.textContent = isRecipePage ? "Accueil" : "Recettes";
-    navToggle.classList.toggle("active", target === "home" || isRecipePage);
+    navToggle.classList.toggle("active", isRecipePage);
   }
   if (target !== "home" && target !== "recipes") {
     const activeBtn = document.querySelector(`.menu-btn[data-target="${target}"]`);
@@ -738,29 +738,50 @@ function renderRecipes(filter = null) {
   }
 
   container.innerHTML = recipes
-    .map(recipe => `
+    .map(recipe => {
+      const tags = (recipe.tags || []).map(normalizeRecipeText);
+      const recipeType = tags.includes("dessert") || tags.includes("sucre")
+        ? { icon: "🍓", label: "Dessert" }
+        : tags.includes("soupe")
+          ? { icon: "🥣", label: "Soupe" }
+          : tags.includes("salade")
+            ? { icon: "🥗", label: "Salade" }
+            : tags.includes("boisson")
+              ? { icon: "🥤", label: "Boisson" }
+              : tags.includes("vegan")
+                ? { icon: "🌱", label: "Vegan" }
+                : tags.includes("vegetarien")
+                  ? { icon: "🥬", label: "Végétarien" }
+                  : tags.includes("poisson")
+                    ? { icon: "🐟", label: "Poisson" }
+                    : { icon: "🍽️", label: "Plat" };
+
+      return `
       <div class="recipe-card" data-recipe="${recipe.name}">
         <div class="recipe-summary" role="button" tabindex="0" aria-expanded="false">
-          <div class="recipe-card-head">
-            <div>
+          <div class="recipe-card-topline">
+            <span class="recipe-type-icon" aria-hidden="true">${recipeType.icon}</span>
+            <div class="recipe-card-heading">
+              <span class="recipe-type-label">${recipeType.label}</span>
               <h3>${recipe.name}</h3>
-              <div class="recipe-meta">
-                <span>⏱ ${recipe.time} min</span>
-                <span>${formatDifficulty(recipe)}</span>
-                <span>Pour ${settings.people} pers.</span>
-                <span>Budget estimé : ${getEstimatedRecipeCost(recipe, settings.people).toFixed(2).replace(".", ",")} €</span>
-              </div>
-              <div class="recipe-tags">${(recipe.tags || []).map(tag => `<span class="recipe-tag">${tag}</span>`).join("")}</div>
-              ${settings.usePantry && safeParse("dishelp_pantry").length ? `<p class="pantry-match">Garde-manger : ${getPantryMatchCount(recipe)} / ${recipe.ingredients.length} ingrédients disponibles</p>` : ""}
             </div>
           </div>
+          <div class="recipe-meta">
+            <span>⏱ ${recipe.time} min</span>
+            <span>${formatDifficulty(recipe)}</span>
+            <span>${settings.people} pers.</span>
+            <span>${getEstimatedRecipeCost(recipe, settings.people).toFixed(2).replace(".", ",")} €</span>
+          </div>
+          <div class="recipe-tags">${(recipe.tags || []).slice(0, 3).map(tag => `<span class="recipe-tag">${tag}</span>`).join("")}</div>
+          ${settings.usePantry && safeParse("dishelp_pantry").length ? `<p class="pantry-match">Garde-manger : ${getPantryMatchCount(recipe)} / ${recipe.ingredients.length} ingrédients disponibles</p>` : ""}
         </div>
         <div class="recipe-card-actions">
-          <button class="recipe-open-btn" type="button">Recette</button>
+          <button class="recipe-open-btn" type="button">Voir la recette</button>
           <button class="fav-btn" type="button" aria-label="Ajouter aux favoris">♥</button>
         </div>
       </div>
-    `)
+    `;
+    })
     .join("");
 
   initRecipeFavorites();
