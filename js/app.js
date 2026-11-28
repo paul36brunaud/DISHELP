@@ -1232,3 +1232,37 @@ sideMenu.addEventListener("touchend", () => {
     toggleBtn.textContent = "☰";
   }
 });
+
+// Navigation robuste avec les raccourcis PWA et l'historique
+function getHashTarget() {
+  const target = location.hash.replace(/^#/, "");
+  return ["home", "favorites", "pantry", "profile", "recipes"].includes(target) ? target : null;
+}
+
+window.addEventListener("hashchange", () => {
+  const target = getHashTarget();
+  if (target) showPage(target);
+});
+
+const originalShowPage = showPage;
+showPage = function(target, filter = null) {
+  originalShowPage(target, filter);
+  const hash = target === "home" ? "" : `#${target}`;
+  if (location.hash !== hash) history.replaceState(null, "", `${location.pathname}${location.search}${hash}`);
+};
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeRecipeModal();
+    if (sideMenu?.classList.contains("open")) {
+      sideMenu.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      toggleBtn.textContent = "☰";
+    }
+  }
+});
+
+window.addEventListener("load", () => {
+  const target = getHashTarget();
+  if (target) showPage(target);
+});
