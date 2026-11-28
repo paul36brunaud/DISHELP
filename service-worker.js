@@ -1,4 +1,4 @@
-const CACHE_NAME = "dishelp-cache-v9";
+const CACHE_NAME = "dishelp-cache-v11";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -14,8 +14,16 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(APP_SHELL.map(async path => {
+      const request = new Request(new URL(path, self.registration.scope), { cache: "reload" });
+      const response = await fetch(request);
+      if (!response.ok) throw new Error(`Impossible de mettre en cache ${path}`);
+      await cache.put(path, response);
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {

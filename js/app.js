@@ -5,9 +5,19 @@ const content = document.getElementById("content");
 // --- Données stockées ---
 function safeParse(key) {
   try {
-    return JSON.parse(localStorage.getItem(key)) || [];
+    const value = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(value) ? value : [];
   } catch {
     return [];
+  }
+}
+
+function safeParseObject(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
   }
 }
 
@@ -16,6 +26,8 @@ let favorites = safeParse("dishelp_favorites");
 let fruitList = safeParse("dishelp_fruitList");
 let vegList = safeParse("dishelp_vegList");
 let currentRecipeFilter = null;
+let currentRecipeQuery = "";
+let currentRecipeCategory = "all";
 
 // --- Pages ---
 const pages = {
@@ -49,14 +61,30 @@ home: `
   `,
 
   recipes: `
-    <h2>📚 Recettes</h2>
+    <h2 id="recipe-title">📚 Recettes</h2>
+    <div class="recipe-filters">
+      <label class="recipe-search-label" for="recipe-search">Rechercher une recette ou un ingrédient</label>
+      <input id="recipe-search" type="search" placeholder="Ex. curry, courgette..." autocomplete="off">
+      <label class="recipe-category-label" for="recipe-category">Catégorie</label>
+      <select id="recipe-category">
+        <option value="all">Toutes les recettes</option>
+        <option value="quick">Prêtes en 20 min</option>
+        <option value="vegetarian">Végétariennes</option>
+        <option value="vegan">Vegan</option>
+        <option value="salad">Salades</option>
+        <option value="soup">Soupes</option>
+        <option value="dessert">Desserts</option>
+      </select>
+      <p id="recipe-count" class="recipe-count" aria-live="polite"></p>
+    </div>
     <div id="recipe-list" class="home-menus"></div>
   `,
 
   pantry: `
     <h2>🧺 Mon garde-manger</h2>
     <div class="pantry-input">
-      <input id="ing-input" type="text" placeholder="Ajouter un ingrédient..." />
+      <input id="ing-input" type="text" list="ingredient-options" placeholder="Ajouter un ingrédient..." />
+      <datalist id="ingredient-options"></datalist>
       <button id="add-ing" type="button"></button>
       <button id="clear-pantry" class="clear-btn">VIDER</button>
     </div>
@@ -87,6 +115,9 @@ home: `
             <option value="Blé">Blé</option>
             <option value="Gluten">Gluten</option>
             <option value="Soja">Soja</option>
+            <option value="Sésame">Sésame</option>
+            <option value="Moutarde">Moutarde</option>
+            <option value="Sulfites">Sulfites</option>
           </select>
         </div>
 
@@ -150,7 +181,10 @@ function showPage(target, filter = null) {
   if (target === "pantry") renderPantry();
   if (target === "favorites") renderFavorites();
   if (target === "profile") initProfile();
-  if (target === "recipes") renderRecipes(currentRecipeFilter);
+  if (target === "recipes") {
+    renderRecipes(currentRecipeFilter);
+    initRecipeFilters();
+  }
   if (target === "home") renderHomeDailyMenu();
 
   const toggleBtn = document.getElementById("toggleBtn");
@@ -253,6 +287,7 @@ function renderRecipeModal(recipe) {
       <div class="recipe-tags">${(recipe.tags || []).map(tag => `<span class="recipe-tag">${tag}</span>`).join("")}</div>
       <div class="recipe-section">
         <h4>Ingrédients</h4>
+        <p class="recipe-measure-note">Les proportions ne sont pas indiquées ; le budget, lui, s’ajuste au nombre de personnes.</p>
         <ul class="recipe-ingredients-list">
           ${scaledIngredients.map(item => `<li>${item}</li>`).join("")}
         </ul>
@@ -308,7 +343,6 @@ function closeRecipeModal() {
 }
 
 function scaleIngredients(ingredients, people) {
-  if (people <= 1) return ingredients;
   const ratio = people / 2;
   return ingredients.map(ingredient => scaleIngredientText(ingredient, ratio));
 }
@@ -331,7 +365,7 @@ function scaleIngredientText(text, ratio) {
     return `${formatted} ${fractionMatch[1].trim()}`;
   }
 
-  return ratio === 1 ? trimmed : `${ratio}× ${trimmed}`;
+  return trimmed;
 }
 
 function formatDifficulty(recipe) {
@@ -371,9 +405,21 @@ function renderPantry() {
   const input = document.getElementById("ing-input");
   const addBtn = document.getElementById("add-ing");
   const clearBtn = document.getElementById("clear-pantry");
+  const suggestions = document.getElementById("ingredient-options");
 
   // Sécurité si un élément n'existe pas
   if (!list || !input || !addBtn) return;
+
+  if (suggestions) {
+    const recipeIngredients = (window.DB?.recipes || []).flatMap(recipe => recipe.ingredients || []);
+    [...new Set([...(window.DB?.ingredients || []), ...recipeIngredients])]
+      .sort((ingredientA, ingredientB) => ingredientA.localeCompare(ingredientB, "fr"))
+      .forEach(ingredient => {
+        const option = document.createElement("option");
+        option.value = ingredient;
+        suggestions.appendChild(option);
+      });
+  }
 
   // Convertir ancien format string en objet { name, qty }
   pantry = pantry.map(item =>
@@ -425,7 +471,12 @@ function renderPantry() {
     const val = input.value.trim();
     if (!val) return;
 
-    pantry.push({ name: val, qty: 1 });
+    const existing = pantry.find(item => canonicalIngredientName(item.name) === canonicalIngredientName(val));
+    if (existing) {
+      existing.qty = (Number(existing.qty) || 1) + 1;
+    } else {
+      pantry.push({ name: val, qty: 1 });
+    }
     localStorage.setItem("dishelp_pantry", JSON.stringify(pantry));
 
     input.value = "";
@@ -536,6 +587,33 @@ function normalizeRecipeText(value) {
     .trim();
 }
 
+function canonicalIngredientName(value) {
+  const normalized = normalizeRecipeText(value);
+  const aliases = {
+    "pates seches": "pates",
+    "pates fraiches": "pates",
+    spaghetti: "pates",
+    penne: "pates",
+    "oignon jaune": "oignon",
+    "oignon rouge": "oignon",
+    "poivre noir": "poivre",
+    "tomates concassees (boite)": "tomates concassees",
+    "filet de poulet": "poulet",
+    "cuisses de poulet": "poulet",
+    "haricots rouges en boite": "haricots rouges",
+    "pois chiches en boite": "pois chiches",
+  };
+  return aliases[normalized] || normalized;
+}
+
+function getPantryMatchCount(recipe) {
+  const pantryIngredients = new Set(safeParse("dishelp_pantry").map(item =>
+    canonicalIngredientName(typeof item === "string" ? item : item.name)
+  ).filter(Boolean));
+  return [...new Set((recipe.ingredients || []).map(canonicalIngredientName))]
+    .filter(ingredient => pantryIngredients.has(ingredient)).length;
+}
+
 function getEstimatedRecipeCost(recipe, people = 2) {
   if (!Number.isFinite(recipe.estimatedCostPerPerson)) return null;
   return recipe.estimatedCostPerPerson * people;
@@ -550,8 +628,8 @@ function getRecipeDifficulty(recipe) {
 
 function getPreferredFoodMatchCount(recipe) {
   const preferredFoods = [...new Set([...fruitList, ...vegList].map(normalizeRecipeText).filter(Boolean))];
-  const ingredients = new Set((recipe.ingredients || []).map(normalizeRecipeText));
-  return preferredFoods.filter(food => ingredients.has(food)).length;
+  const ingredients = new Set((recipe.ingredients || []).map(canonicalIngredientName));
+  return preferredFoods.filter(food => ingredients.has(canonicalIngredientName(food))).length;
 }
 
 function recipeMatchesAllergens(recipe, selectedAllergens) {
@@ -561,7 +639,7 @@ function recipeMatchesAllergens(recipe, selectedAllergens) {
   };
   const ingredientPatterns = {
     arachides: /arachide|cacahuete/,
-    "fruits a coque": /amande|noix|noisette|pistache|cajou|pecan/,
+    "fruits a coque": /amande|noix|noisette|pistache|cajou|pecan|pignon/,
     oeufs: /oeufs?|blanc doeuf|jaune doeuf/,
     lait: /\bbeurre\b|\bcreme\b|\bparmesan\b|\bfromage\b|\bfeta\b|\bmozzarella\b|\bricotta\b|\byaourt\b|\blait\b/,
     poissons: /saumon|thon|cabillaud|colin|maquereau|sardine|truite|poisson/,
@@ -590,7 +668,8 @@ function getSuggestedRecipes() {
   const pantryItems = safeParse("dishelp_pantry").map(item =>
     normalizeRecipeText(typeof item === "string" ? item : item.name)
   ).filter(Boolean);
-  const pantryIngredients = new Set(pantryItems);
+  const pantryIngredients = new Set(pantryItems.map(canonicalIngredientName));
+  const prioritizePantry = settings.usePantry && pantryIngredients.size > 0;
   const preferences = new Set((settings.preferences || []).map(normalizeRecipeText));
   const diet = normalizeRecipeText(settings.diet);
   const people = Math.max(1, Number(settings.people) || 2);
@@ -616,8 +695,7 @@ function getSuggestedRecipes() {
     if (estimatedCost === null || estimatedCost > maxPrice) return false;
 
     if (settings.usePantry && pantryIngredients.size > 0) {
-      const hasAllIngredients = ingredients.every(ingredient => pantryIngredients.has(ingredient));
-      if (!hasAllIngredients) return false;
+      if (getPantryMatchCount(recipe) === 0) return false;
     }
 
     if (preferences.has("rapide") && Number(recipe.time) > 20) return false;
@@ -626,7 +704,10 @@ function getSuggestedRecipes() {
     if (preferences.has("economique") && recipe.estimatedCostPerPerson > 3.5 && !tags.includes("economique")) return false;
 
     return true;
-  }).sort((recipeA, recipeB) => getPreferredFoodMatchCount(recipeB) - getPreferredFoodMatchCount(recipeA));
+  }).sort((recipeA, recipeB) =>
+    (prioritizePantry ? getPantryMatchCount(recipeB) - getPantryMatchCount(recipeA) : 0)
+    || getPreferredFoodMatchCount(recipeB) - getPreferredFoodMatchCount(recipeA)
+  );
 }
 
 function getAdaptedRecipes() {
@@ -644,18 +725,44 @@ function renderRecipes(filter = null) {
 
   const settings = getBurgerSettings();
   let recipes = (window.DB && window.DB.recipes) || [];
-  let header = "📚 Recettes";
+  const title = document.getElementById("recipe-title");
+  const count = document.getElementById("recipe-count");
+  const adapted = Boolean(filter && filter.adapted);
+  if (title) title.textContent = adapted ? "📚 Recettes adaptées" : "📚 Recettes";
 
-  if (filter && filter.adapted) {
+  if (adapted) {
     recipes = getSuggestedRecipes();
-    header = "📚 Recettes adaptées";
   }
 
+  const query = normalizeRecipeText(currentRecipeQuery);
+  if (query) {
+    recipes = recipes.filter(recipe => normalizeRecipeText([
+      recipe.name,
+      ...(recipe.ingredients || []),
+      ...(recipe.tags || [])
+    ].join(" ")).includes(query));
+  }
+
+  if (currentRecipeCategory !== "all") {
+    recipes = recipes.filter(recipe => {
+      const tags = (recipe.tags || []).map(normalizeRecipeText);
+      if (currentRecipeCategory === "quick") return recipe.time <= 20;
+      if (currentRecipeCategory === "vegetarian") return tags.includes("vegetarien") || tags.includes("vegan");
+      if (currentRecipeCategory === "vegan") return tags.includes("vegan");
+      if (currentRecipeCategory === "salad") return tags.includes("salade");
+      if (currentRecipeCategory === "soup") return tags.includes("soupe");
+      if (currentRecipeCategory === "dessert") return tags.includes("dessert");
+      return true;
+    });
+  }
+
+  if (count) count.textContent = `${recipes.length} recette${recipes.length === 1 ? "" : "s"}`;
+
   if (!recipes.length) {
-    const emptyMessage = filter && filter.adapted
+    const emptyMessage = adapted && !query
       ? "Aucune recette ne correspond à ton profil, à tes filtres et à ton garde-manger."
-      : "Aucune recette disponible pour le moment.";
-    container.innerHTML = `<h2>${header}</h2><p>${emptyMessage}</p>`;
+      : "Aucune recette ne correspond à cette recherche. Essaie un autre terme ou une autre catégorie.";
+    container.innerHTML = `<p>${emptyMessage}</p>`;
     return;
   }
 
@@ -673,6 +780,7 @@ function renderRecipes(filter = null) {
                 <span>Budget estimé : ${getEstimatedRecipeCost(recipe, settings.people).toFixed(2).replace(".", ",")} €</span>
               </div>
               <div class="recipe-tags">${(recipe.tags || []).map(tag => `<span class="recipe-tag">${tag}</span>`).join("")}</div>
+              ${settings.usePantry && safeParse("dishelp_pantry").length ? `<p class="pantry-match">Garde-manger : ${getPantryMatchCount(recipe)} / ${recipe.ingredients.length} ingrédients disponibles</p>` : ""}
             </div>
           </div>
         </div>
@@ -686,6 +794,23 @@ function renderRecipes(filter = null) {
 
   initRecipeFavorites();
   initRecipeCards();
+}
+
+function initRecipeFilters() {
+  const search = document.getElementById("recipe-search");
+  const category = document.getElementById("recipe-category");
+  if (!search || !category) return;
+
+  search.value = currentRecipeQuery;
+  category.value = currentRecipeCategory;
+  search.addEventListener("input", () => {
+    currentRecipeQuery = search.value;
+    renderRecipes(currentRecipeFilter);
+  });
+  category.addEventListener("change", () => {
+    currentRecipeCategory = category.value;
+    renderRecipes(currentRecipeFilter);
+  });
 }
 
 function initRecipeCards() {
@@ -1008,7 +1133,7 @@ function getBurgerSettings() {
     usePantry: true,
     people: 2
   };
-  const saved = JSON.parse(localStorage.getItem("dishelp_settings")) || {};
+  const saved = safeParseObject("dishelp_settings");
   return { ...defaults, ...saved };
 }
 
@@ -1181,6 +1306,7 @@ function renderBurgerMenu() {
     e.stopPropagation();
     settings.usePantry = e.target.checked;
     saveBurgerSettings(settings);
+    refreshVisibleSuggestions();
   });
 
   // reset

@@ -5,7 +5,7 @@ const INGREDIENTS_DB = [
   // Légumes (exemples courants + variétés)
   "Carotte","Pomme de terre","Courgette","Poivron rouge","Poivron vert","Tomate","Tomate cerise",
   "Oignon jaune","Oignon rouge","Échalote","Ail","Brocoli","Chou-fleur","Épinards","Roquette",
-  "Laitue","Batavia","Frisée","Endive","Fenouil","Céleri","Céleri-rave","Navet","Betterave",
+  "Laitue","Concombre","Batavia","Frisée","Endive","Fenouil","Céleri","Céleri-rave","Navet","Betterave",
   "Patate douce","Aubergine","Champignon de Paris","Champignons shiitake","Asperge","Maïs",
   "Haricots verts","Petits pois","Pois mange-tout","Courge","Potimarron","Kale","Chou frisé",
 
@@ -24,12 +24,12 @@ const INGREDIENTS_DB = [
 
   // Féculents / céréales
   "Riz blanc","Riz complet","Basmati","Jasmin","Pâtes sèches","Pâtes fraîches","Spaghetti","Penne",
-  "Riz sauvage","Quinoa","Couscous","Boulgour","Orge","Semoule","Pain","Pain complet","Baguette",
+  "Riz sauvage","Riz arborio","Quinoa","Couscous","Boulgour","Orge","Semoule","Pain","Pain complet","Baguette",
   "Tortilla","Polenta","Pommes de terre (purée)","Nouilles",
 
   // Légumineuses
   "Lentilles vertes","Lentilles corail","Pois chiches","Haricots rouges","Haricots blancs","Soja",
-  "Fèves","Pois cassés",
+  "Fèves","Pois cassés","Haricots noirs",
 
   // Produits laitiers & substituts
   "Lait","Lait d'amande","Lait de soja","Beurre","Crème fraîche","Fromage râpé","Parmesan",
@@ -41,7 +41,7 @@ const INGREDIENTS_DB = [
   // Épices, condiments & aromates
   "Sel","Poivre noir","Paprika","Cumin","Curcuma","Gingembre","Cannelle","Noix de muscade",
   "Coriandre (moulu)","Coriandre fraîche","Basilic frais","Thym","Romarin","Laurier",
-  "Persil","Ciboulette","Origan","Piment","Flocons de piment","Sriracha","Bouillon cube",
+  "Persil","Ciboulette","Menthe","Origan","Piment","Flocons de piment","Sriracha","Bouillon cube",
 
   // Huiles & vinaigres & sauces
   "Huile d'olive","Huile de tournesol","Huile de sésame","Vinaigre balsamique","Vinaigre de cidre",
@@ -64,7 +64,7 @@ const INGREDIENTS_DB = [
 
   // Fruits secs, graines, noix
   "Amande","Noix","Noisette","Pistache","Noix de cajou","Graines de tournesol","Graines de sésame",
-  "Graines de chia","Graines de lin","Raisins secs","Abricots secs",
+  "Graines de chia","Graines de lin","Pignons de pin","Raisins secs","Abricots secs",
 
   // Divers utiles
   "Miel","Sirop d'érable","Confiture","Gelée","Fromage fondu","Crème liquide","Crème épaisse",
@@ -212,8 +212,207 @@ const RECIPES_DB = [
     ],
     tags: ["petit déjeuner","sucré"],
     allergens: ["Gluten","Œufs","Lait"]
+  },
+  {
+    name: "Ratatouille provençale",
+    ingredients: ["Courgette","Aubergine","Tomate","Poivron rouge","Oignon jaune","Ail","Huile d'olive","Thym","Sel","Poivre"],
+    time: 45,
+    estimatedCostPerPerson: 3,
+    utensils: ["Cocotte","Couteau","Planche à découper"],
+    steps: ["Couper les légumes en morceaux réguliers.","Faire revenir l'oignon et l'ail dans l'huile d'olive.","Ajouter les légumes et le thym, couvrir et laisser mijoter 35 minutes en remuant de temps en temps.","Rectifier l'assaisonnement et servir chaud ou tiède."],
+    tags: ["végétarien","vegan","sans gluten","français","économique"],
+    allergens: []
+  },
+  {
+    name: "Curry de pois chiches",
+    ingredients: ["Pois chiches","Lait de coco","Tomates concassées","Oignon jaune","Ail","Curry en poudre","Huile d'olive","Riz blanc","Sel"],
+    time: 30,
+    estimatedCostPerPerson: 3.25,
+    utensils: ["Casserole","Poêle","Cuillère en bois"],
+    steps: ["Cuire le riz dans une casserole d'eau salée.","Faire revenir l'oignon, l'ail et le curry quelques minutes.","Ajouter les pois chiches, les tomates et le lait de coco.","Laisser mijoter 20 minutes et servir avec le riz."],
+    tags: ["végétarien","vegan","sans gluten","indien","économique"],
+    allergens: []
+  },
+  {
+    name: "Chili sin carne",
+    ingredients: ["Haricots rouges","Maïs","Tomates concassées","Poivron rouge","Oignon jaune","Ail","Cumin","Riz blanc","Huile d'olive"],
+    time: 35,
+    estimatedCostPerPerson: 2.8,
+    utensils: ["Cocotte","Casserole","Cuillère en bois"],
+    steps: ["Cuire le riz à part.","Faire revenir l'oignon, l'ail et le poivron dans un peu d'huile.","Ajouter les haricots, le maïs, les tomates et le cumin.","Laisser mijoter 25 minutes et servir avec le riz."],
+    tags: ["végétarien","vegan","sans gluten","épicé","économique"],
+    allergens: []
+  },
+  {
+    name: "Salade de quinoa méditerranéenne",
+    ingredients: ["Quinoa","Tomate","Concombre","Feta","Citron","Huile d'olive","Persil","Sel","Poivre"],
+    time: 25,
+    estimatedCostPerPerson: 3.75,
+    utensils: ["Casserole","Saladier","Couteau"],
+    steps: ["Cuire le quinoa puis le laisser refroidir.","Couper la tomate et le concombre en dés.","Mélanger avec le quinoa, la feta émiettée, le persil, le citron et l'huile.","Assaisonner et servir frais."],
+    tags: ["salade","végétarien","santé","méditerranéen"],
+    allergens: ["Lait"]
+  },
+  {
+    name: "Gratin dauphinois",
+    ingredients: ["Pomme de terre","Crème fraîche","Lait","Ail","Noix de muscade","Sel","Poivre"],
+    time: 75,
+    estimatedCostPerPerson: 2.5,
+    utensils: ["Four","Plat à gratin","Couteau"],
+    steps: ["Préchauffer le four à 160°C.","Éplucher et couper les pommes de terre en fines rondelles.","Frotter un plat avec l'ail, disposer les pommes de terre et verser le mélange crème-lait assaisonné.","Cuire environ une heure jusqu'à ce que le dessus soit doré et les pommes de terre tendres."],
+    tags: ["végétarien","français","confort"],
+    allergens: ["Lait"]
+  },
+  {
+    name: "Soupe de tomates et basilic",
+    ingredients: ["Tomates concassées","Oignon jaune","Ail","Bouillon de légumes","Basilic frais","Huile d'olive","Sel","Poivre"],
+    time: 30,
+    estimatedCostPerPerson: 2,
+    utensils: ["Casserole","Mixeur plongeant"],
+    steps: ["Faire revenir l'oignon et l'ail dans l'huile.","Ajouter les tomates et le bouillon, puis laisser mijoter 20 minutes.","Mixer jusqu'à obtenir une soupe lisse.","Ajouter le basilic, saler, poivrer et servir."],
+    tags: ["soupe","végétarien","vegan","sans gluten","économique"],
+    allergens: []
+  },
+  {
+    name: "Dahl de lentilles corail",
+    ingredients: ["Lentilles corail","Lait de coco","Tomates concassées","Oignon jaune","Ail","Gingembre","Curry en poudre","Riz basmati"],
+    time: 35,
+    estimatedCostPerPerson: 2.75,
+    utensils: ["Casserole","Cuillère en bois"],
+    steps: ["Rincer les lentilles corail.","Faire revenir l'oignon, l'ail, le gingembre et le curry.","Ajouter lentilles, tomates, lait de coco et un verre d'eau.","Cuire 25 minutes à feu doux et servir avec le riz basmati."],
+    tags: ["végétarien","vegan","sans gluten","indien","économique"],
+    allergens: []
+  },
+  {
+    name: "Tacos aux haricots noirs",
+    ingredients: ["Haricots noirs","Tortilla","Avocat","Tomate","Maïs","Citron vert","Cumin","Huile d'olive"],
+    time: 25,
+    estimatedCostPerPerson: 3.5,
+    utensils: ["Poêle","Bol","Couteau"],
+    steps: ["Réchauffer les haricots avec le cumin et un filet d'huile.","Couper l'avocat et la tomate, puis mélanger avec le maïs et le citron vert.","Réchauffer les tortillas à la poêle.","Garnir les tortillas et servir immédiatement."],
+    tags: ["végétarien","vegan","mexicain","rapide"],
+    allergens: ["Gluten"]
+  },
+  {
+    name: "Shakshuka aux poivrons",
+    ingredients: ["Œufs","Tomates concassées","Poivron rouge","Oignon jaune","Ail","Cumin","Paprika","Huile d'olive"],
+    time: 30,
+    estimatedCostPerPerson: 3,
+    utensils: ["Poêle","Couteau"],
+    steps: ["Faire revenir l'oignon et le poivron avec l'huile.","Ajouter l'ail, le cumin, le paprika et les tomates, puis mijoter 15 minutes.","Creuser des cavités, casser les œufs dedans et couvrir.","Cuire jusqu'à ce que les blancs soient pris et servir chaud."],
+    tags: ["végétarien","sans gluten","brunch","rapide"],
+    allergens: ["Œufs"]
+  },
+  {
+    name: "Risotto aux champignons",
+    ingredients: ["Riz arborio","Champignon de Paris","Oignon jaune","Bouillon de légumes","Parmesan","Beurre","Huile d'olive"],
+    time: 40,
+    estimatedCostPerPerson: 4,
+    utensils: ["Casserole","Poêle","Louche"],
+    steps: ["Faire revenir l'oignon et les champignons dans une poêle.","Ajouter le riz et mélanger jusqu'à ce qu'il soit nacré.","Verser le bouillon chaud louche par louche en remuant jusqu'à absorption.","Quand le riz est crémeux, incorporer beurre et parmesan."],
+    tags: ["végétarien","italien","confort"],
+    allergens: ["Lait"]
+  },
+  {
+    name: "Cabillaud citronné et légumes",
+    ingredients: ["Cabillaud","Citron","Brocoli","Pomme de terre","Huile d'olive","Persil","Sel","Poivre"],
+    time: 35,
+    estimatedCostPerPerson: 6.25,
+    utensils: ["Four","Plaque","Casserole"],
+    steps: ["Préchauffer le four à 190°C et couper les pommes de terre en morceaux.","Enfourner les pommes de terre huilées 20 minutes.","Ajouter le cabillaud et le citron sur la plaque pour les 12 dernières minutes.","Cuire le brocoli à part et servir avec le persil."],
+    tags: ["poisson","santé","sans gluten"],
+    allergens: ["Poissons"]
+  },
+  {
+    name: "Boulettes de bœuf sauce tomate",
+    ingredients: ["Bœuf haché","Œufs","Chapelure","Tomates concassées","Oignon jaune","Ail","Origan","Pâtes sèches"],
+    time: 45,
+    estimatedCostPerPerson: 5,
+    utensils: ["Saladier","Poêle","Casserole"],
+    steps: ["Mélanger le bœuf avec l'œuf, la chapelure et l'origan, puis former des boulettes.","Faire dorer les boulettes à la poêle.","Ajouter l'oignon, l'ail et les tomates, puis mijoter 25 minutes.","Cuire les pâtes et servir avec la sauce."],
+    tags: ["viande","italien","famille"],
+    allergens: ["Œufs","Gluten"]
+  },
+  {
+    name: "Poulet coco au curry",
+    ingredients: ["Poulet","Lait de coco","Curry en poudre","Oignon jaune","Ail","Riz basmati","Huile d'olive","Sel"],
+    time: 35,
+    estimatedCostPerPerson: 4.5,
+    utensils: ["Poêle","Casserole"],
+    steps: ["Cuire le riz basmati.","Faire revenir l'oignon et l'ail, puis ajouter le poulet en morceaux.","Saupoudrer de curry, verser le lait de coco et laisser mijoter 20 minutes.","Servir le poulet avec le riz."],
+    tags: ["viande","asiatique","sans gluten"],
+    allergens: []
+  },
+  {
+    name: "Salade de fruits frais",
+    ingredients: ["Pomme","Banane","Orange","Fraise","Citron","Menthe"],
+    time: 15,
+    estimatedCostPerPerson: 2.5,
+    utensils: ["Saladier","Couteau","Planche à découper"],
+    steps: ["Laver et éplucher les fruits si nécessaire.","Couper les fruits en morceaux et les mettre dans un saladier.","Arroser de jus de citron, ajouter la menthe ciselée et mélanger.","Réserver au frais avant de servir."],
+    tags: ["dessert","végétarien","vegan","sans gluten","sans lactose","santé"],
+    allergens: []
+  },
+  {
+    name: "Smoothie banane et fraise",
+    ingredients: ["Banane","Fraise","Yaourt nature","Lait","Miel"],
+    time: 5,
+    estimatedCostPerPerson: 1.75,
+    utensils: ["Mixeur","Verre"],
+    steps: ["Équeuter les fraises et couper la banane.","Mixer les fruits avec le yaourt, le lait et le miel.","Ajuster la texture avec un peu de lait et servir frais."],
+    tags: ["boisson","petit déjeuner","végétarien","rapide"],
+    allergens: ["Lait"]
+  },
+  {
+    name: "Yaourt nature aux fruits",
+    ingredients: ["Yaourt nature","Pomme","Banane","Miel","Graines de chia"],
+    time: 5,
+    estimatedCostPerPerson: 1.5,
+    utensils: ["Bol","Couteau"],
+    steps: ["Couper la pomme et la banane en petits morceaux.","Verser le yaourt dans un bol et ajouter les fruits.","Terminer avec le miel et les graines de chia."],
+    tags: ["dessert","petit déjeuner","végétarien","rapide"],
+    allergens: ["Lait"]
+  },
+  {
+    name: "Purée de pommes de terre",
+    ingredients: ["Pomme de terre","Lait","Beurre","Noix de muscade","Sel","Poivre"],
+    time: 35,
+    estimatedCostPerPerson: 1.75,
+    utensils: ["Casserole","Presse-purée"],
+    steps: ["Éplucher les pommes de terre, les couper et les cuire 20 minutes dans l'eau salée.","Les égoutter puis les écraser au presse-purée.","Incorporer le lait chaud et le beurre.","Assaisonner avec sel, poivre et muscade."],
+    tags: ["accompagnement","végétarien","français","économique"],
+    allergens: ["Lait"]
+  },
+  {
+    name: "Pâtes au pesto et tomates",
+    ingredients: ["Pâtes sèches","Basilic frais","Parmesan","Ail","Huile d'olive","Tomate","Pignons de pin"],
+    time: 20,
+    estimatedCostPerPerson: 3.5,
+    utensils: ["Casserole","Mixeur","Poêle"],
+    steps: ["Cuire les pâtes dans une casserole d'eau salée.","Mixer le basilic, le parmesan, l'ail, les pignons et l'huile pour obtenir le pesto.","Couper les tomates et les faire revenir brièvement.","Mélanger les pâtes égouttées avec le pesto et les tomates."],
+    tags: ["végétarien","italien","rapide"],
+    allergens: ["Lait","Fruits à coque","Gluten"]
+  },
+  {
+    name: "Poêlée de légumes et tofu",
+    ingredients: ["Tofu","Brocoli","Carotte","Poivron rouge","Sauce soja","Gingembre","Huile de sésame","Riz blanc"],
+    time: 30,
+    estimatedCostPerPerson: 3.75,
+    utensils: ["Poêle","Casserole","Spatule"],
+    steps: ["Cuire le riz et réserver.","Couper le tofu et les légumes en morceaux.","Faire dorer le tofu dans l'huile, puis ajouter les légumes et le gingembre.","Ajouter la sauce soja, faire sauter quelques minutes et servir avec le riz."],
+    tags: ["végétarien","vegan","asiatique","santé"],
+    allergens: ["Soja","Sésame"]
+  },
+  {
+    name: "Compote pomme-cannelle",
+    ingredients: ["Pomme","Cannelle","Citron"],
+    time: 25,
+    estimatedCostPerPerson: 1.25,
+    utensils: ["Casserole","Mixeur plongeant"],
+    steps: ["Éplucher et couper les pommes en morceaux.","Les mettre dans une casserole avec un fond d'eau et un filet de citron.","Cuire à couvert 20 minutes avec la cannelle.","Écraser ou mixer selon la texture souhaitée et laisser refroidir."],
+    tags: ["dessert","végétarien","vegan","sans gluten","sans lactose","économique"],
+    allergens: []
   }
-  // (Tu peux compléter / dupliquer ces objets pour atteindre la quantité souhaitée)
 ];
 // =======================
 //  MENUS (partie 3/5)
@@ -226,7 +425,7 @@ const MENUS_DB = [
     meals: [
       { role: "entrée", recipe: "Salade de poulet" },
       { role: "plat", recipe: "Riz sauté aux légumes" },
-      { role: "dessert", recipe: "Yaourt nature + fruits" }
+      { role: "dessert", recipe: "Yaourt nature aux fruits" }
     ],
     tags: ["léger","rapide"]
   },
@@ -248,7 +447,7 @@ const MENUS_DB = [
     meals: [
       { role: "entrée", recipe: "Soupe de lentilles" },
       { role: "plat", recipe: "Quinoa bowl légumes rôtis" },
-      { role: "dessert", recipe: "Salade de fruits" }
+      { role: "dessert", recipe: "Salade de fruits frais" }
     ],
     tags: ["végétarien","santé"]
   },
@@ -258,7 +457,7 @@ const MENUS_DB = [
     type: "Petit déjeuner",
     meals: [
       { role: "plat", recipe: "Tartines avocat œuf" },
-      { role: "boisson", recipe: "Smoothie banane" }
+      { role: "boisson", recipe: "Smoothie banane et fraise" }
     ],
     tags: ["énergie","petit déjeuner"]
   },
@@ -285,7 +484,7 @@ const META = {
   tagsCommon: ["rapide","économique","festif","santé","confort","famille","épicé","sucré","salé"],
   diets: ["végétarien","vegan","sans-gluten","sans-lactose","keto","paléo","halal"],
   allergens: [
-    "Arachides","Fruits à coque","Œufs","Lait","Poissons","Crustacés","Blé","Gluten","Soja","Sésame","Moutarde","Sulphites"
+    "Arachides","Fruits à coque","Œufs","Lait","Poissons","Crustacés","Blé","Gluten","Soja","Sésame","Moutarde","Sulfites"
   ],
   utensils: [
     "Casserole","Poêle","Four","Mixeur","Robot","Saladier","Spatule","Cuillère en bois","Fouet","Planche à découper",
