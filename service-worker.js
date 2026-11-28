@@ -1,4 +1,4 @@
-const CACHE_NAME = "dishelp-cache-v11";
+const CACHE_NAME = "dishelp-cache-v13";
 const APP_SHELL = [
   "./",
   "./index.html",

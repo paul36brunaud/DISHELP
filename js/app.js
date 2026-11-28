@@ -27,7 +27,6 @@ let fruitList = safeParse("dishelp_fruitList");
 let vegList = safeParse("dishelp_vegList");
 let currentRecipeFilter = null;
 let currentRecipeQuery = "";
-let currentRecipeCategory = "all";
 
 // --- Pages ---
 const pages = {
@@ -38,20 +37,6 @@ home: `
   </p>
 
   <div id="home-daily-menu"></div>
-
-  <div class="home-menus">
-    <div class="home-card" data-action="adapted-recipes">
-      <span class="home-icon">🧺</span>
-      <h3>Recettes adaptées</h3>
-      <p>Voir plus de recettes en fonction de ton garde-manger</p>
-    </div>
-
-    <div class="home-card" data-action="recettes">
-      <span class="home-icon">📖</span>
-      <h3>Recettes</h3>
-      <p>Toutes les idées disponibles</p>
-    </div>
-  </div>
 `,
 
 
@@ -65,16 +50,6 @@ home: `
     <div class="recipe-filters">
       <label class="recipe-search-label" for="recipe-search">Rechercher une recette ou un ingrédient</label>
       <input id="recipe-search" type="search" placeholder="Ex. curry, courgette..." autocomplete="off">
-      <label class="recipe-category-label" for="recipe-category">Catégorie</label>
-      <select id="recipe-category">
-        <option value="all">Toutes les recettes</option>
-        <option value="quick">Prêtes en 20 min</option>
-        <option value="vegetarian">Végétariennes</option>
-        <option value="vegan">Vegan</option>
-        <option value="salad">Salades</option>
-        <option value="soup">Soupes</option>
-        <option value="dessert">Desserts</option>
-      </select>
       <p id="recipe-count" class="recipe-count" aria-live="polite"></p>
     </div>
     <div id="recipe-list" class="home-menus"></div>
@@ -175,8 +150,17 @@ function showPage(target, filter = null) {
   }
 
   buttons.forEach(btn => btn.classList.remove("active"));
-  const activeBtn = document.querySelector(`[data-target="${target}"]`);
-  if (activeBtn) activeBtn.classList.add("active");
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  if (navToggle) {
+    const isRecipePage = target === "recipes";
+    navToggle.dataset.target = isRecipePage ? "home" : "recipes";
+    navToggle.textContent = isRecipePage ? "Accueil" : "Recettes";
+    navToggle.classList.toggle("active", target === "home" || isRecipePage);
+  }
+  if (target !== "home" && target !== "recipes") {
+    const activeBtn = document.querySelector(`.menu-btn[data-target="${target}"]`);
+    if (activeBtn) activeBtn.classList.add("active");
+  }
 
   if (target === "pantry") renderPantry();
   if (target === "favorites") renderFavorites();
@@ -743,19 +727,6 @@ function renderRecipes(filter = null) {
     ].join(" ")).includes(query));
   }
 
-  if (currentRecipeCategory !== "all") {
-    recipes = recipes.filter(recipe => {
-      const tags = (recipe.tags || []).map(normalizeRecipeText);
-      if (currentRecipeCategory === "quick") return recipe.time <= 20;
-      if (currentRecipeCategory === "vegetarian") return tags.includes("vegetarien") || tags.includes("vegan");
-      if (currentRecipeCategory === "vegan") return tags.includes("vegan");
-      if (currentRecipeCategory === "salad") return tags.includes("salade");
-      if (currentRecipeCategory === "soup") return tags.includes("soupe");
-      if (currentRecipeCategory === "dessert") return tags.includes("dessert");
-      return true;
-    });
-  }
-
   if (count) count.textContent = `${recipes.length} recette${recipes.length === 1 ? "" : "s"}`;
 
   if (!recipes.length) {
@@ -798,17 +769,11 @@ function renderRecipes(filter = null) {
 
 function initRecipeFilters() {
   const search = document.getElementById("recipe-search");
-  const category = document.getElementById("recipe-category");
-  if (!search || !category) return;
+  if (!search) return;
 
   search.value = currentRecipeQuery;
-  category.value = currentRecipeCategory;
   search.addEventListener("input", () => {
     currentRecipeQuery = search.value;
-    renderRecipes(currentRecipeFilter);
-  });
-  category.addEventListener("change", () => {
-    currentRecipeCategory = category.value;
     renderRecipes(currentRecipeFilter);
   });
 }
@@ -1067,6 +1032,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   buttons.forEach(btn => {
     btn.addEventListener("click", () => {
+      if (btn.hasAttribute("data-nav-toggle") && btn.dataset.target === "recipes") {
+        currentRecipeQuery = "";
+      }
       showPage(btn.dataset.target);
     });
   });
