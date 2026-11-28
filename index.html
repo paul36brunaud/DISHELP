@@ -7,7 +7,7 @@
   <meta name="description" content="Dishelp - Trouve des recettes adaptées à ton régime alimentaire et à ton garde-manger.">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=17" />
+  <link rel="stylesheet" href="css/style.css?v=24" />
 
   <!-- Google Fonts (si utilisées) -->
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
@@ -33,11 +33,11 @@
 
 <body>
 
-  <aside id="menu" role="navigation" aria-label="Menu secondaire" aria-hidden="true">
+  <aside id="menu" role="complementary" aria-label="Filtres de recettes" aria-hidden="true" inert>
     <ul id="burger-content"></ul>
   </aside>
 
-  <button id="toggleBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <button id="toggleBtn" aria-label="Ouvrir les filtres de recettes" aria-expanded="false"><span aria-hidden="true">≡</span><span>Filtrer</span></button>
 
   <div class="app">
 
@@ -61,8 +61,8 @@
     <span class="install-app-label">Installer Dishelp</span>
   </button>
 
-  <script src="js/database.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/database.js?v=3" defer></script>
+  <script src="js/app.js?v=11" defer></script>
   <script src="js/pwa.js" defer></script>
 
 </body>

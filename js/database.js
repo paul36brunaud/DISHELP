@@ -129,7 +129,7 @@ const RECIPES_DB = [
       "Cuire le riz et laisser refroidir.",
       "Faire sauter les légumes, ajouter le riz et la sauce soja, mélanger."
     ],
-    tags: ["végétarien","asiatique"],
+    tags: ["végétarien","vegan","asiatique"],
     allergens: ["Soja"]
   },
   {
@@ -148,7 +148,7 @@ const RECIPES_DB = [
   // ---> Ajoute ici d'autres recettes : soupes, desserts, plats du monde, végétariennes, vegan, sans gluten...
   {
     name: "Soupe de lentilles",
-    ingredients: ["Lentilles vertes","Carotte","Oignon","Ail","Bouillon cube","Tomates concassées","Sel","Poivre"],
+    ingredients: ["Lentilles vertes","Carotte","Oignon","Ail","Bouillon de légumes","Tomates concassées","Sel","Poivre"],
     time: 40,
     estimatedCostPerPerson: 2,
     utensils: ["Casserole","Mixeur (optionnel)"],
@@ -414,6 +414,47 @@ const RECIPES_DB = [
     allergens: []
   }
 ];
+
+const RECIPE_DETAILS_DB = {
+  "Pâtes carbonara": { prepTime: 10, cookTime: 10, amounts: ["180 g", "20 g", "100 ml", "100 g", "30 g", "2 g", "1 g", "2 pièces"] },
+  "Salade de poulet": { prepTime: 8, cookTime: 7, amounts: ["250 g", "100 g", "2 pièces", "1/2 pièce", "15 ml", "10 ml", "2 g", "1 g"] },
+  "Omelette aux légumes": { prepTime: 5, cookTime: 5, amounts: ["4 pièces", "30 ml", "1 pièce", "1/2 pièce", "1/2 pièce", "10 g", "2 g", "1 g"] },
+  "Riz sauté aux légumes": { prepTime: 8, cookTime: 12, amounts: ["150 g", "1 pièce", "1/2 pièce", "1/2 pièce", "60 g", "15 ml", "15 ml", "2 g"] },
+  "Saumon grillé au four": { prepTime: 8, cookTime: 17, amounts: ["300 g", "1/2 pièce", "15 ml", "2 g", "1 g", "2 g"] },
+  "Soupe de lentilles": { prepTime: 10, cookTime: 30, amounts: ["160 g", "1 pièce", "1/2 pièce", "1 gousse", "1 cube", "200 g", "2 g", "1 g"] },
+  "Tartines avocat œuf": { prepTime: 5, cookTime: 7, amounts: ["2 tranches", "1 pièce", "2 pièces", "2 g", "1 g", "1/2 pièce", "10 ml"] },
+  "Poulet rôti aux herbes": { prepTime: 15, cookTime: 75, amounts: ["600 g", "20 ml", "2 g", "2 g", "3 g", "1 g", "2 gousses", "1 pièce"] },
+  "Quinoa bowl légumes rôtis": { prepTime: 10, cookTime: 25, amounts: ["120 g", "1 pièce", "1/2 pièce", "1 pièce", "15 ml", "2 g", "1 g", "60 g"] },
+  "Pancakes rapides": { prepTime: 8, cookTime: 7, amounts: ["125 g", "150 ml", "1 pièce", "20 g", "4 g", "10 g", "1 g"] },
+  "Ratatouille provençale": { prepTime: 15, cookTime: 30, amounts: ["1 pièce", "1 pièce", "2 pièces", "1 pièce", "1 pièce", "2 gousses", "20 ml", "2 g", "3 g", "1 g"] },
+  "Curry de pois chiches": { prepTime: 10, cookTime: 20, amounts: ["240 g", "200 ml", "200 g", "1 pièce", "2 gousses", "8 g", "15 ml", "120 g", "2 g"] },
+  "Chili sin carne": { prepTime: 10, cookTime: 25, amounts: ["240 g", "100 g", "200 g", "1 pièce", "1 pièce", "2 gousses", "4 g", "120 g", "15 ml"] },
+  "Salade de quinoa méditerranéenne": { prepTime: 15, cookTime: 10, amounts: ["120 g", "2 pièces", "1/2 pièce", "80 g", "1/2 pièce", "15 ml", "5 g", "2 g", "1 g"] },
+  "Gratin dauphinois": { prepTime: 15, cookTime: 60, amounts: ["500 g", "200 ml", "100 ml", "1 gousse", "1 g", "3 g", "1 g"] },
+  "Soupe de tomates et basilic": { prepTime: 8, cookTime: 22, amounts: ["400 g", "1 pièce", "1 gousse", "400 ml", "10 g", "15 ml", "2 g", "1 g"] },
+  "Dahl de lentilles corail": { prepTime: 10, cookTime: 25, amounts: ["150 g", "200 ml", "200 g", "1 pièce", "2 gousses", "10 g", "8 g", "120 g"] },
+  "Tacos aux haricots noirs": { prepTime: 12, cookTime: 13, amounts: ["240 g", "4 pièces", "1 pièce", "1 pièce", "80 g", "1/2 pièce", "4 g", "15 ml"] },
+  "Shakshuka aux poivrons": { prepTime: 10, cookTime: 20, amounts: ["4 pièces", "400 g", "1 pièce", "1 pièce", "2 gousses", "4 g", "4 g", "15 ml"] },
+  "Risotto aux champignons": { prepTime: 10, cookTime: 30, amounts: ["160 g", "200 g", "1 pièce", "600 ml", "40 g", "20 g", "15 ml"] },
+  "Cabillaud citronné et légumes": { prepTime: 10, cookTime: 25, amounts: ["300 g", "1/2 pièce", "250 g", "300 g", "15 ml", "5 g", "2 g", "1 g"] },
+  "Boulettes de bœuf sauce tomate": { prepTime: 15, cookTime: 30, amounts: ["250 g", "1 pièce", "30 g", "300 g", "1 pièce", "2 gousses", "2 g", "160 g"] },
+  "Poulet coco au curry": { prepTime: 10, cookTime: 25, amounts: ["250 g", "200 ml", "8 g", "1 pièce", "2 gousses", "150 g", "15 ml", "2 g"] },
+  "Salade de fruits frais": { prepTime: 15, cookTime: 0, amounts: ["1 pièce", "1 pièce", "1 pièce", "150 g", "1/2 pièce", "5 g"] },
+  "Smoothie banane et fraise": { prepTime: 5, cookTime: 0, amounts: ["1 pièce", "150 g", "125 g", "100 ml", "10 g"] },
+  "Yaourt nature aux fruits": { prepTime: 5, cookTime: 0, amounts: ["250 g", "1 pièce", "1 pièce", "10 g", "10 g"] },
+  "Purée de pommes de terre": { prepTime: 10, cookTime: 25, amounts: ["500 g", "120 ml", "30 g", "1 g", "3 g", "1 g"] },
+  "Pâtes au pesto et tomates": { prepTime: 10, cookTime: 10, amounts: ["160 g", "20 g", "30 g", "1 gousse", "30 ml", "2 pièces", "20 g"] },
+  "Poêlée de légumes et tofu": { prepTime: 12, cookTime: 18, amounts: ["200 g", "150 g", "1 pièce", "1 pièce", "20 ml", "10 g", "10 ml", "150 g"] },
+  "Compote pomme-cannelle": { prepTime: 8, cookTime: 17, amounts: ["4 pièces", "2 g", "1/2 pièce"] }
+};
+
+RECIPES_DB.forEach(recipe => {
+  const details = RECIPE_DETAILS_DB[recipe.name];
+  recipe.prepTime = details.prepTime;
+  recipe.cookTime = details.cookTime;
+  recipe.ingredientAmounts = details.amounts;
+});
+
 // =======================
 //  MENUS (partie 3/5)
 // =======================
