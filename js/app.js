@@ -117,6 +117,7 @@ home: `
             <option value="Lait">Lait</option>
             <option value="Poissons">Poissons</option>
             <option value="Crustacés">Crustacés</option>
+            <option value="Mollusques">Mollusques</option>
             <option value="Blé">Blé</option>
             <option value="Gluten">Gluten</option>
             <option value="Soja">Soja</option>
@@ -776,6 +777,8 @@ function canonicalIngredientName(value) {
     "oignon jaune": "oignon",
     "oignon rouge": "oignon",
     "poivre noir": "poivre",
+    "riz basmati": "basmati",
+    "riz jasmin": "jasmin",
     "tomates concassees (boite)": "tomates concassees",
     "filet de poulet": "poulet",
     "cuisses de poulet": "poulet",
@@ -791,6 +794,16 @@ function getPantryMatchCount(recipe) {
   ).filter(Boolean));
   return [...new Set((recipe.ingredients || []).map(canonicalIngredientName))]
     .filter(ingredient => pantryIngredients.has(ingredient)).length;
+}
+
+function canCookRecipeFromPantry(recipe) {
+  const pantryIngredients = new Set(safeParse("dishelp_pantry").map(item =>
+    canonicalIngredientName(typeof item === "string" ? item : item.name)
+  ).filter(Boolean));
+  const recipeIngredients = [...new Set((recipe.ingredients || []).map(canonicalIngredientName).filter(Boolean))];
+  return pantryIngredients.size > 0
+    && recipeIngredients.length > 0
+    && recipeIngredients.every(ingredient => pantryIngredients.has(ingredient));
 }
 
 function getPantryStatus(recipe) {
@@ -883,13 +896,12 @@ function getSuggestedRecipes() {
     normalizeRecipeText(typeof item === "string" ? item : item.name)
   ).filter(Boolean);
   const pantryIngredients = new Set(pantryItems.map(canonicalIngredientName));
-  const prioritizePantry = settings.usePantry && pantryIngredients.size > 0;
   const preferences = new Set((settings.preferences || []).map(normalizeRecipeText));
   const diet = normalizeRecipeText(settings.diet);
   const people = Math.max(1, Number(settings.people) || 2);
-  const maxTime = Number(settings.time) || 30;
-  const maxPrice = Number(settings.price) || 20;
-  const maxDifficulty = Number(settings.difficulty) || 2;
+  const maxTime = Number(settings.time) || 180;
+  const maxPrice = Number(settings.price) || 100;
+  const maxDifficulty = Number.isFinite(settings.difficulty) ? Number(settings.difficulty) : 5;
   const recipes = (window.DB && window.DB.recipes) || [];
   const meatOrFish = /poulet|dinde|canard|porc|boeuf|agneau|veau|charcuterie|jambon|bacon|lardons|saumon|thon|cabillaud|colin|maquereau|sardine|truite|crevette|langoustine|moule|poisson/;
   const animalProducts = /oeufs?|lait|beurre|creme|fromage|parmesan|feta|mozzarella|ricotta|yaourt|miel|viande|poulet|dinde|canard|porc|boeuf|agneau|veau|charcuterie|jambon|bacon|lardons|saumon|thon|cabillaud|colin|maquereau|sardine|truite|crevette|langoustine|moule|poisson/;
@@ -900,10 +912,11 @@ function getSuggestedRecipes() {
     const recipeText = `${tags.join(" ")} ${ingredients.join(" ")}`;
 
     if (!recipeMatchesAllergens(recipe, selectedAllergens)) return false;
+    if (settings.usePantry && !canCookRecipeFromPantry(recipe)) return false;
     if (diet === "vegan" && containsAnimalProduct(ingredients, animalProducts)) return false;
     if (diet === "vegetarien" && ingredients.some(ingredient => meatOrFish.test(ingredient))) return false;
     if (Number(recipe.time) > maxTime) return false;
-    if (getRecipeDifficulty(recipe) > maxDifficulty) return false;
+    if (Number.isFinite(settings.difficulty) && getRecipeDifficulty(recipe) > maxDifficulty) return false;
 
     const estimatedCost = getEstimatedRecipeCost(recipe, people);
     if (estimatedCost === null || estimatedCost > maxPrice) return false;
@@ -915,8 +928,7 @@ function getSuggestedRecipes() {
 
     return true;
   }).sort((recipeA, recipeB) =>
-    (prioritizePantry ? getPantryMatchCount(recipeB) - getPantryMatchCount(recipeA) : 0)
-    || getPreferredFoodMatchCount(recipeB) - getPreferredFoodMatchCount(recipeA)
+    getPreferredFoodMatchCount(recipeB) - getPreferredFoodMatchCount(recipeA)
   );
 }
 
@@ -944,7 +956,7 @@ function renderRecipes(filter = null) {
     recipes = getSuggestedRecipes();
   }
 
-  const maxTime = Number(settings.time) || 120;
+  const maxTime = Number(settings.time) || 180;
   const maxCost = Number(settings.price) || 100;
   const diet = normalizeRecipeText(settings.diet);
   const preferences = new Set((settings.preferences || []).map(normalizeRecipeText));
@@ -957,7 +969,8 @@ function renderRecipes(filter = null) {
     const recipeText = `${tags.join(" ")} ${ingredients.join(" ")}`;
     if (Number(recipe.time) > maxTime) return false;
     if (getEstimatedRecipeCost(recipe, settings.people) > maxCost) return false;
-    if (getRecipeDifficulty(recipe) > Number(settings.difficulty || 5)) return false;
+    if (Number.isFinite(settings.difficulty) && getRecipeDifficulty(recipe) > Number(settings.difficulty)) return false;
+    if (settings.usePantry && !canCookRecipeFromPantry(recipe)) return false;
     if (diet === "vegan" && containsAnimalProduct(ingredients, animalProducts)) return false;
     if (diet === "vegetarien" && ingredients.some(ingredient => meatOrFish.test(ingredient))) return false;
     if (preferences.has("rapide") && Number(recipe.time) > 20) return false;
@@ -971,7 +984,9 @@ function renderRecipes(filter = null) {
   if (count) count.textContent = `${recipes.length} recette${recipes.length === 1 ? "" : "s"}`;
 
   if (!recipes.length) {
-    const emptyMessage = adapted
+    const emptyMessage = settings.usePantry
+      ? "Aucune recette ne peut être cuisinée entièrement avec les ingrédients de ton garde-manger."
+      : adapted
       ? "Aucune recette ne correspond à ton profil, à tes filtres et à ton garde-manger."
       : "Aucune recette ne correspond à ces filtres.";
     container.innerHTML = `<p>${emptyMessage}</p>`;
@@ -1302,6 +1317,7 @@ function saveProfile(event) {
 // --- Initialisation ---
 document.addEventListener("DOMContentLoaded", () => {
   initBackToTop();
+  resetRecipeFilters();
   showPage("home");
 
   buttons.forEach(btn => {
@@ -1363,16 +1379,27 @@ if (toggleBtn && sideMenu) {
 
 let burgerMenuEventsBound = false;
 
-function getBurgerSettings() {
-  const defaults = {
+function getDefaultBurgerSettings() {
+  return {
     diet: null,
     preferences: [],
-    price: 20,
-    time: 30,
-    difficulty: 2,
-    usePantry: true,
+    price: 100,
+    time: 180,
+    difficulty: null,
+    usePantry: false,
     people: 2
   };
+}
+
+function resetRecipeFilters() {
+  localStorage.setItem("dishelp_settings", JSON.stringify(getDefaultBurgerSettings()));
+  localStorage.setItem("dishelp_recipe_type", "all");
+  recipeTypeFilter = "all";
+  currentRecipeFilter = null;
+}
+
+function getBurgerSettings() {
+  const defaults = getDefaultBurgerSettings();
   const saved = safeParseObject("dishelp_settings");
   return { ...defaults, ...saved };
 }
@@ -1436,14 +1463,14 @@ function renderBurgerMenu() {
 
     <!-- TEMPS -->
     <li class="burger-section">
-      <strong>Temps ( <span class="time-value">${settings.time}</span> min )</strong>
-      <input type="range" min="5" max="120" step="5"
+      <strong>Temps max. ( <span class="time-value">${settings.time}</span> min )</strong>
+      <input type="range" min="5" max="180" step="5"
              value="${settings.time}" id="timeRange">
     </li>
 
     <!-- PRIX -->
     <li class="burger-section">
-      <strong>Coût ( <span class="price-value">${settings.price}</span> € )</strong>
+      <strong>Budget max. ( <span class="price-value">${settings.price}</span> € )</strong>
       <input type="range" min="5" max="100" step="5"
              value="${settings.price}" id="priceRange">
     </li>
@@ -1453,7 +1480,7 @@ function renderBurgerMenu() {
       <strong>Difficulté</strong>
       <div class="stars">
         ${[1,2,3,4,5].map(i => `
-          <span class="star ${i <= settings.difficulty ? "active" : ""}"
+          <span class="star ${Number.isFinite(settings.difficulty) && i <= settings.difficulty ? "active" : ""}"
                 data-star="${i}">★</span>
         `).join("")}
       </div>
@@ -1572,9 +1599,7 @@ function renderBurgerMenu() {
   // reset
   container.querySelector("#resetPreferences").addEventListener("click", e => {
     e.stopPropagation();
-    localStorage.removeItem("dishelp_settings");
-    localStorage.removeItem("dishelp_recipe_type");
-    recipeTypeFilter = "all";
+    resetRecipeFilters();
     renderBurgerMenu();
     refreshVisibleSuggestions();
   });
