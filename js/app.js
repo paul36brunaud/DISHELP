@@ -70,9 +70,14 @@ home: `
   recipes: `
     <div class="recipe-heading">
       <h2 id="recipe-title">📚 Recettes</h2>
+      <div class="recipe-search">
+        <input type="search" id="recipe-search-input" placeholder="Rechercher un plat..." aria-label="Rechercher une recette" />
+        <span class="search-icon" aria-hidden="true">🔍</span>
+      </div>
     </div>
     <p id="recipe-count" class="recipe-count" aria-live="polite"></p>
     <div id="recipe-list" class="home-menus"></div>
+    <p id="recipe-empty" class="recipe-empty hidden" aria-live="polite"></p>
   `,
 
   pantry: `
@@ -943,6 +948,8 @@ function refreshVisibleSuggestions() {
 
 function renderRecipes(filter = null) {
   const container = document.getElementById("recipe-list");
+  const emptyEl = document.getElementById("recipe-empty");
+  const searchInput = document.getElementById("recipe-search-input");
   if (!container) return;
 
   const settings = getBurgerSettings();
@@ -981,17 +988,33 @@ function renderRecipes(filter = null) {
     return true;
   });
 
+  // Search filter
+  const searchTerm = searchInput?.value?.trim().toLowerCase() || "";
+  if (searchTerm) {
+    recipes = recipes.filter(recipe =>
+      recipe.name.toLowerCase().includes(searchTerm)
+    );
+  }
+
   if (count) count.textContent = `${recipes.length} recette${recipes.length === 1 ? "" : "s"}`;
 
   if (!recipes.length) {
-    const emptyMessage = settings.usePantry
-      ? "Aucune recette ne peut être cuisinée entièrement avec les ingrédients de ton garde-manger."
-      : adapted
-      ? "Aucune recette ne correspond à ton profil, à tes filtres et à ton garde-manger."
-      : "Aucune recette ne correspond à ces filtres.";
-    container.innerHTML = `<p>${emptyMessage}</p>`;
+    container.innerHTML = "";
+    if (emptyEl) {
+      const isSearch = Boolean(searchTerm);
+      emptyEl.textContent = isSearch
+        ? "😔 Aucun plat ne correspond à ta recherche. Essaie avec un autre nom ou vérifie l'orthographe."
+        : settings.usePantry
+          ? "Aucune recette ne peut être cuisinée entièrement avec les ingrédients de ton garde-manger."
+          : adapted
+            ? "Aucune recette ne correspond à ton profil, à tes filtres et à ton garde-manger."
+            : "Aucune recette ne correspond à ces filtres.";
+      emptyEl.classList.remove("hidden");
+    }
     return;
   }
+
+  if (emptyEl) emptyEl.classList.add("hidden");
 
   container.innerHTML = recipes
     .map(recipe => {
@@ -1037,6 +1060,13 @@ function renderRecipes(filter = null) {
 
   initRecipeFavorites();
   initRecipeCards();
+
+  // Search input event listener
+  if (searchInput && !searchInput.dataset.listenerBound) {
+    searchInput.dataset.listenerBound = "true";
+    searchInput.addEventListener("input", () => renderRecipes(currentRecipeFilter));
+    searchInput.addEventListener("search", () => renderRecipes(currentRecipeFilter));
+  }
 }
 
 function getRecipeType(recipe) {

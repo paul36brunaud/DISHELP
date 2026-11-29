@@ -237,6 +237,58 @@ select {
   margin: 0;
 }
 
+/* Search bar */
+.recipe-search {
+  position: relative;
+  flex: 1;
+  max-width: 320px;
+  min-width: 0;
+}
+
+#recipe-search-input {
+  width: 100%;
+  padding: 0.6rem 2.5rem 0.6rem 1rem;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#recipe-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(103, 219, 140, 0.25);
+}
+
+#recipe-search-input::placeholder {
+  color: var(--muted-text);
+}
+
+.search-icon {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 1.1rem;
+  opacity: 0.6;
+}
+
+/* Empty state */
+.recipe-empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--muted-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.recipe-empty.hidden {
+  display: none;
+}
+
 /* RECIPE CARDS */
 .recipe-card {
   background: var(--card-bg);
@@ -322,11 +374,12 @@ select {
   gap: 0.4rem;
   min-height: 2.7rem;
   padding: 0.55rem 0.9rem;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: 8px;
   background: var(--white-pure);
   color: var(--primary-green);
   cursor: pointer;
+  border-color: var(--primary-green);
 }
 
 .pantry-view-btn.active {
@@ -1453,6 +1506,21 @@ button {
     margin-top: 1rem;
   }
 
+  .recipe-heading {
+    flex-wrap: wrap;
+  }
+
+  .recipe-search {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+    margin-top: 0.5rem;
+  }
+
+  #recipe-search-input {
+    padding: 0.7rem 2.5rem 0.7rem 1rem;
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 380px) {
@@ -2164,7 +2232,11 @@ button,
   border-radius: 50%;
   background: var(--primary-green);
   color: white;
-  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  line-height: 1;
 }
 
 .standalone-app .header {

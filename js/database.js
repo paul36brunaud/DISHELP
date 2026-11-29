@@ -113,10 +113,7 @@ const RECIPES_DB = [
     time: 10,
     estimatedCostPerPerson: 2.5,
     utensils: ["Poêle","Bol","Fouet"],
-    steps: [
-      "Couper les légumes en petits dés et les faire revenir.",
-      "Battre les œufs avec le lait, verser sur les légumes et cuire l'omelette."
-    ],
+    steps: ["Couper la carotte et la courgette en petits dés, émincer l'oignon.", "Faire revenir les légumes dans le beurre 5 minutes.", "Battre les œufs avec le lait, saler et poivrer.", "Verser sur les légumes, cuire à feu doux jusqu'à prise.", "Plier l'omelette et servir chaud."],
     tags: ["rapide","végétarien"],
     allergens: ["Œufs","Lait"]
   },
@@ -126,10 +123,7 @@ const RECIPES_DB = [
     time: 20,
     estimatedCostPerPerson: 2.25,
     utensils: ["Casserole","Poêle","Spatule"],
-    steps: [
-      "Cuire le riz et laisser refroidir.",
-      "Faire sauter les légumes, ajouter le riz et la sauce soja, mélanger."
-    ],
+    steps: ["Cuire le riz blanc, l'étaler et laisser refroidir.", "Couper la carotte, l'oignon et la courgette en dés.", "Faire sauter les légumes dans l'huile d'olive.", "Ajouter le riz et la sauce soja, faire sauter 3 minutes.", "Assaisonner et servir chaud."],
     tags: ["végétarien","vegan","asiatique"],
     allergens: ["Soja"]
   },
@@ -139,10 +133,7 @@ const RECIPES_DB = [
     time: 25,
     estimatedCostPerPerson: 6.5,
     utensils: ["Four","Plaque","Papier cuisson"],
-    steps: [
-      "Préchauffer le four à 200°C.",
-      "Assaisonner le saumon, ajouter un filet de citron et cuire 12-15 min."
-    ],
+    steps: ["Préchauffer le four à 200°C.", "Assaisonner le saumon de sel, poivre et aneth.", "Arroser d'un filet de citron et d'huile d'olive.", "Cuire 12 à 15 minutes au four.", "Servir avec un quartier de citron."],
     tags: ["rapide","poisson"],
     allergens: ["Poissons"]
   },
@@ -167,10 +158,7 @@ const RECIPES_DB = [
     time: 12,
     estimatedCostPerPerson: 3,
     utensils: ["Poêle","Toaster","Couteau"],
-    steps: [
-      "Toaster le pain, écraser l'avocat avec citron, assaisonner.",
-      "Cuire l'œuf (au plat ou pochée) et déposer sur la tartine."
-    ],
+    steps: ["Toaster les tranches de pain.", "Écraser l'avocat avec le jus de citron, saler et poivrer.", "Cuire l'œuf au plat dans un peu d'huile.", "Tartiner le pain d'avocat, déposer l'œuf.", "Servir immédiatement."],
     tags: ["petit déjeuner","rapide"],
     allergens: ["Œufs"]
   },
@@ -180,10 +168,7 @@ const RECIPES_DB = [
     time: 90,
     estimatedCostPerPerson: 5.5,
     utensils: ["Four","Plat à rôtir"],
-    steps: [
-      "Préchauffer le four à 180°C.",
-      "Assaisonner le poulet avec herbes et cuire 1h-1h15 selon la taille."
-    ],
+    steps: ["Préchauffer le four à 180°C.", "Frotter le poulet avec l'huile d'olive, le thym, le romarin, l'ail, le sel et le poivre.", "Déposer dans un plat avec le citron coupé en quartiers.", "Rôtir 1h15 en arrosant régulièrement.", "Laisser reposer 10 minutes avant de découper."],
     tags: ["classique","confort"],
     allergens: []
   },
@@ -207,10 +192,7 @@ const RECIPES_DB = [
     time: 15,
     estimatedCostPerPerson: 2,
     utensils: ["Poêle","Saladier","Fouet"],
-    steps: [
-      "Mélanger les ingrédients pour obtenir une pâte.",
-      "Cuire des petits disques à la poêle jusqu'à dorure."
-    ],
+    steps: ["Mélanger la farine, le sucre, la levure et le sel.", "Ajouter les œufs, le lait et le beurre fondu, fouetter.", "Laisser reposer la pâte 5 minutes.", "Cuire des disques à la poêle jusqu'à formation de bulles.", "Retourner, dorer et servir avec du sirop."],
     tags: ["petit déjeuner","sucré"],
     allergens: ["Gluten","Œufs","Lait"]
   },
@@ -863,14 +845,6 @@ const RECIPES_DB = [
     tags: ["salade","végétarien","santé","sans gluten"], allergens: ["Lait"]
   },
   {
-    name: "Gratin de courgettes au riz",
-    ingredients: ["Courgette","Riz blanc","Œufs","Crème fraîche","Fromage râpé","Oignon jaune","Poivre"],
-    time: 45, estimatedCostPerPerson: 2.75,
-    utensils: ["Casserole","Poêle","Four","Plat à gratin"],
-    steps: ["Cuire le riz et réserver.","Faire revenir l'oignon et les courgettes en rondelles à la poêle.","Mélanger le riz avec les légumes, les œufs battus et la crème.","Verser dans un plat, ajouter le fromage et cuire 25 minutes à 190°C."],
-    tags: ["végétarien","famille","économique"], allergens: ["Œufs","Lait"]
-  },
-  {
     name: "Galettes de pommes de terre",
     ingredients: ["Pomme de terre","Œufs","Farine de blé","Oignon jaune","Huile de tournesol","Sel","Poivre"],
     time: 30, estimatedCostPerPerson: 1.75,
@@ -923,7 +897,7 @@ const RECIPES_DB = [
     ingredients: ["Riz blanc","Œufs","Jambon","Petits pois","Oignon jaune","Sauce soja","Huile de tournesol"],
     time: 25, estimatedCostPerPerson: 2.75,
     utensils: ["Casserole","Poêle","Spatule"],
-    steps: ["Cuire le riz puis le laisser refroidir pour qu'il reste ferme.","Brouiller les œufs dans une poêle chaude et réserver.","Faire revenir l'oignon, le jambon en dés et les petits pois.","Ajouter le riz, les œufs et la sauce soja, puis faire sauter quelques minutes."],
+    steps: ["Cuire le riz, l'étaler et laisser refroidir.", "Faire revenir l'oignon, la carotte et le jambon en dés.", "Ajouter les petits pois et le riz, faire sauter.", "Incorporer les œufs brouillés et la sauce soja.", "Finir à l'huile de sésame et servir chaud."],
     tags: ["asiatique","rapide","famille"], allergens: ["Œufs","Soja"]
   },
   {
@@ -1155,7 +1129,7 @@ const RECIPES_DB = [
     ingredients: ["Carotte","Pomme de terre","Oignon jaune","Bouillon de légumes","Cumin","Crème fraîche","Huile d'olive"],
     time: 35, estimatedCostPerPerson: 2,
     utensils: ["Casserole","Couteau","Mixeur plongeant"],
-    steps: ["Faire revenir l'oignon émincé avec le cumin dans l'huile.","Ajouter les carottes et la pomme de terre en morceaux puis couvrir de bouillon.","Cuire 25 minutes jusqu'à ce que les légumes soient tendres.","Mixer avec la crème et ajuster l'assaisonnement."],
+    steps: ["Éplucher et couper les carottes en rondelles, émincer l'oignon.", "Faire revenir l'oignon dans l'huile d'olive 3 minutes.", "Ajouter les carottes et le cumin, mélanger 1 minute.", "Verser le bouillon, porter à ébullition puis mijoter 20 minutes.", "Mixer jusqu'à consistance lisse, saler, poivrer et servir chaud."],
     tags: ["soupe","végétarien","économique"], allergens: ["Lait"]
   },
   {
@@ -1213,7 +1187,575 @@ const RECIPES_DB = [
     utensils: ["Mixeur","Verre"],
     steps: ["Couper la banane en rondelles.","Mixer avec le lait, le yaourt, la vanille et le sucre.","Ajouter du lait si la boisson est trop épaisse.","Verser dans des verres et servir frais."],
     tags: ["boisson","petit déjeuner","végétarien","rapide"], allergens: ["Lait"]
-  }
+  },
+  {
+    name: "Pâtes au poulet et crème",
+    ingredients: ["Pâtes","Filet de poulet","Crème fraîche","Oignon jaune","Ail","Huile d'olive","Parmesan","Sel","Poivre"],
+    time: 25, estimatedCostPerPerson: 4.5,
+    utensils: ["Casserole","Poêle","Fouet"],
+    steps: ["Cuire les pâtes al dente.","Faire revenir le poulet en morceaux avec l'oignon et l'ail.","Ajouter la crème et laisser réduire.","Mélanger avec les pâtes et parsemer de parmesan."],
+    tags: ["italien","famille","rapide"], allergens: ["Lait","Gluten"]
+  },
+  {
+    name: "Soupe de poisson bretonne",
+    ingredients: ["Cabillaud","Crevettes","Poireau","Pomme de terre","Tomates concassées","Ail","Bouillon de poisson","Huile d'olive","Persil"],
+    time: 40, estimatedCostPerPerson: 6.5,
+    utensils: ["Cocotte","Couteau","Cuillère en bois"],
+    steps: ["Faire revenir le poireau et l'ail dans l'huile.","Ajouter pommes de terre, tomates et bouillon, cuire 20 minutes.","Ajouter le poisson et les crevettes, cuire 8 minutes.","Parsemer de persil et servir chaud."],
+    tags: ["soupe","poisson","français"], allergens: ["Poissons","Crustacés"]
+  },
+  {
+    name: "Curry de crevettes au lait de coco",
+    ingredients: ["Crevettes","Lait de coco","Curry en poudre","Oignon jaune","Ail","Gingembre","Riz basmati","Huile d'olive","Citron vert"],
+    time: 25, estimatedCostPerPerson: 5.5,
+    utensils: ["Poêle","Casserole","Spatule"],
+    steps: ["Cuire le riz basmati.","Faire revenir oignon, ail et gingembre dans l'huile.","Ajouter curry et lait de coco, mijoter 10 minutes.","Ajouter les crevettes, cuire jusqu'à rosir et finir au citron vert."],
+    tags: ["asiatique","poisson","rapide","sans gluten"], allergens: ["Crustacés"]
+  },
+  {
+    name: "Salade de pâtes au thon",
+    ingredients: ["Pâtes sèches","Thon en boîte","Tomate","Concombre","Maïs","Huile d'olive","Citron","Persil"],
+    time: 20, estimatedCostPerPerson: 3.5,
+    utensils: ["Casserole","Saladier","Couteau"],
+    steps: ["Cuire les pâtes, rincer à l'eau froide et égoutter.","Couper la tomate et le concombre en dés.","Mélanger pâtes, thon égoutté, maïs, légumes, persil, huile et citron.","Réserver au frais avant de servir."],
+    tags: ["salade","poisson","rapide","économique"], allergens: ["Gluten","Poissons"]
+  },
+  {
+    name: "Gratin de courgettes",
+    ingredients: ["Courgette","Œufs","Crème fraîche","Fromage râpé","Oignon jaune","Ail","Huile d'olive","Poivre"],
+    time: 40, estimatedCostPerPerson: 2.75,
+    utensils: ["Four","Plat à gratin","Poêle","Saladier"],
+    steps: ["Préchauffer le four à 190°C.","Faire revenir l'oignon et l'ail, ajouter les courgettes en rondelles et cuire 8 minutes.","Battre les œufs avec la crème, mélanger avec les légumes.","Verser dans un plat, parsemer de fromage et cuire 25 minutes."],
+    tags: ["végétarien","français","famille"], allergens: ["Œufs","Lait"]
+  },
+  {
+    name: "Biryani de poulet",
+    ingredients: ["Poulet","Riz basmati","Oignon jaune","Yaourt nature","Curry en poudre","Gingembre","Ail","Huile d'olive","Safran"],
+    time: 60, estimatedCostPerPerson: 5.5,
+    utensils: ["Cocotte","Casserole","Couteau"],
+    steps: ["Faire mariner le poulet avec yaourt, curry, gingembre et ail.","Faire revenir l'oignon, ajouter le poulet et cuire 15 minutes.","Cuire le riz à part avec le safran.","Superposer riz et poulet dans la cocotte et cuire 20 minutes à couvert."],
+    tags: ["indien","famille","sans gluten"], allergens: ["Lait"]
+  },
+  {
+    name: "Riz au poulet et légumes",
+    ingredients: ["Riz blanc","Poulet","Carotte","Petits pois","Oignon jaune","Sauce soja","Huile d'olive","Sel"],
+    time: 30, estimatedCostPerPerson: 3.75,
+    utensils: ["Casserole","Poêle","Spatule"],
+    steps: ["Cuire le riz et réserver.","Faire revenir l'oignon et le poulet en morceaux.","Ajouter carotte et petits pois, puis la sauce soja.","Incorporer le riz, faire sauter quelques minutes et servir."],
+    tags: ["asiatique","famille","rapide"], allergens: ["Soja"]
+  },
+  {
+    name: "Tajine de poulet aux citrons confits",
+    ingredients: ["Poulet","Citron","Olive","Oignon jaune","Ail","Gingembre","Cumin","Huile d'olive","Bouillon de volaille"],
+    time: 70, estimatedCostPerPerson: 6,
+    utensils: ["Tajine","Cocotte","Couteau"],
+    steps: ["Faire dorer le poulet dans l'huile.","Ajouter oignon, ail, gingembre et cumin, faire revenir.","Verser le bouillon, ajouter citron et olives, couvrir et mijoter 50 minutes.","Servir avec de la semoule."],
+    tags: ["maghrébin","famille","sans gluten"], allergens: []
+  },
+  {
+    name: "Poulet au curry et riz",
+    ingredients: ["Poulet","Curry en poudre","Lait de coco","Oignon jaune","Ail","Riz basmati","Huile d'olive","Sel"],
+    time: 35, estimatedCostPerPerson: 4.25,
+    utensils: ["Poêle","Casserole","Spatule"],
+    steps: ["Cuire le riz basmati.","Faire revenir l'oignon et l'ail, ajouter le poulet en morceaux.","Saupoudrer de curry, verser le lait de coco et mijoter 20 minutes.","Servir avec le riz."],
+    tags: ["asiatique","viande","sans gluten"], allergens: []
+  },
+  {
+    name: "Soupe de courge butternut",
+    ingredients: ["Courge","Pomme de terre","Oignon jaune","Bouillon de légumes","Crème fraîche","Huile d'olive","Poivre"],
+    time: 40, estimatedCostPerPerson: 2.5,
+    utensils: ["Cocotte","Couteau","Mixeur plongeant"],
+    steps: ["Couper la courge et la pomme de terre en cubes, émincer l'oignon.","Faire revenir l'oignon dans l'huile, ajouter les légumes et le bouillon.","Cuire 25 minutes jusqu'à tendreté.","Mixer, ajouter la crème et poivrer."],
+    tags: ["soupe","végétarien","automne"], allergens: ["Lait"]
+  },
+  {
+    name: "Crème brûlée à la vanille",
+    ingredients: ["Crème liquide","Jaune d'œuf","Sucre","Vanille"],
+    time: 60, estimatedCostPerPerson: 2.5,
+    utensils: ["Four","Ramequins","Fouet","Casserole"],
+    steps: ["Préchauffer le four à 150°C et chauffer la crème avec la vanille.","Fouetter les jaunes avec le sucre.","Verser la crème chaude sur les jaunes en fouettant.","Répartir dans les ramequins, cuire au bain-marie 40 minutes, refroidir et caraméliser le sucre."],
+    tags: ["dessert","français","classique"], allergens: ["Lait","Œufs"]
+  },
+  {
+    name: "Tarte au citron meringuée",
+    ingredients: ["Pâte sablée","Citron","Sucre","Œufs","Beurre","Maïzena"],
+    time: 60, estimatedCostPerPerson: 3,
+    utensils: ["Four","Moule à tarte","Casserole","Fouet"],
+    steps: ["Foncer un moule avec la pâte et cuire à blanc 15 minutes.","Préparer la crème citron avec jus, sucre, œufs et beurre épaissie à la maïzena.","Verser sur le fond de tarte et laisser tiédir.","Monter les blancs en neige avec le sucre, déposer et dorer au four."],
+    tags: ["dessert","français","classique"], allergens: ["Gluten","Lait","Œufs"]
+  },
+  {
+    name: "Gratin de pâtes aux légumes",
+    ingredients: ["Pâtes sèches","Courgette","Carotte","Brocoli","Lait","Beurre","Farine de blé","Fromage râpé"],
+    time: 40, estimatedCostPerPerson: 3,
+    utensils: ["Casserole","Four","Plat à gratin","Fouet"],
+    steps: ["Cuire les pâtes et les légumes à la vapeur.","Préparer une béchamel avec beurre, farine et lait.","Mélanger pâtes, légumes et sauce, verser dans un plat.","Parsemer de fromage et gratiner 15 minutes à 200°C."],
+    tags: ["végétarien","famille","économique"], allergens: ["Gluten","Lait"]
+  },
+  {
+    name: "Poulet tandoori au four",
+    ingredients: ["Poulet","Yaourt nature","Curry en poudre","Gingembre","Ail","Citron","Huile d'olive","Riz basmati"],
+    time: 50, estimatedCostPerPerson: 4.75,
+    utensils: ["Four","Plat","Saladier","Casserole"],
+    steps: ["Mélanger yaourt, curry, gingembre, ail et jus de citron.","Badigeonner le poulet et mariner 20 minutes.","Cuire au four 30 minutes à 200°C.","Servir avec le riz basmati."],
+    tags: ["indien","viande","sans gluten"], allergens: ["Lait"]
+  },
+  {
+    name: "Poulet au paprika et riz",
+    ingredients: ["Poulet", "Paprika", "Oignon jaune", "Ail", "Riz blanc", "Huile d'olive", "Sel", "Poivre"],
+    time: 30, estimatedCostPerPerson: 4.0,
+    utensils: ["Poêle", "Casserole"],
+    steps: ["Cuire le riz blanc dans une casserole d'eau salée.", "Émincer l'oignon et hacher l'ail.", "Faire revenir l'oignon et l'ail dans l'huile d'olive.", "Ajouter le poulet en morceaux et le paprika, faire dorer.", "Mijoter 15 minutes à couvert, servir avec le riz."],
+    tags: ["viande", "rapide", "sans gluten"], allergens: []
+  },
+  {
+    name: "Salade de concombre et yaourt",
+    ingredients: ["Concombre", "Yaourt nature", "Ail", "Menthe", "Huile d'olive", "Citron", "Sel", "Poivre"],
+    time: 10, estimatedCostPerPerson: 2.0,
+    utensils: ["Saladier", "Couteau"],
+    steps: ["Couper le concombre en dés, hacher l'ail et ciselier la menthe.", "Mélanger le yaourt avec l'ail, la menthe, l'huile d'olive et le jus de citron.", "Incorporer le concombre, saler et poivrer.", "Réserver au frais 10 minutes avant de servir."],
+    tags: ["salade", "végétarien", "rapide"], allergens: ["Lait"]
+  },
+  {
+    name: "Omelette au fromage et herbes",
+    ingredients: ["Œufs", "Lait", "Fromage râpé", "Ciboulette", "Persil", "Beurre", "Sel", "Poivre"],
+    time: 10, estimatedCostPerPerson: 2.25,
+    utensils: ["Poêle", "Saladier", "Fouet"],
+    steps: ["Battre les œufs avec le lait, la ciboulette et le persil.", "Faire fondre le beurre dans une poêle chaude.", "Verser les œufs, laisser prendre à feu moyen.", "Ajouter le fromage râpé, plier et servir."],
+    tags: ["végétarien", "rapide", "petit déjeuner"], allergens: ["Œufs", "Lait"]
+  },
+  {
+    name: "Pâtes à l'ail et huile d'olive",
+    ingredients: ["Pâtes", "Ail", "Huile d'olive", "Persil", "Piment", "Sel", "Poivre"],
+    time: 15, estimatedCostPerPerson: 2.0,
+    utensils: ["Casserole", "Poêle"],
+    steps: ["Cuire les pâtes al dente dans l'eau salée.", "Faire revenir l'ail haché dans l'huile d'olive sans brûler.", "Ajouter le piment et le persil ciselé.", "Mélanger avec les pâtes égouttées, assaisonner."],
+    tags: ["italien", "végétarien", "vegan", "rapide"], allergens: ["Gluten"]
+  },
+  {
+    name: "Soupe miso aux légumes",
+    ingredients: ["Miso", "Tofu", "Nori (algue)", "Poireau", "Carotte", "Bouillon de légumes", "Sauce soja"],
+    time: 20, estimatedCostPerPerson: 2.5,
+    utensils: ["Casserole", "Couteau"],
+    steps: ["Couper le poireau et la carotte en fines rondelles.", "Chauffer le bouillon de légumes dans une casserole.", "Ajouter les légumes et cuire 10 minutes à frémissement.", "Dissoudre le miso dans un peu de bouillon chaud puis verser dans la casserole.", "Ajouter le tofu en cubes et les algues, servir sans faire bouillir."],
+    tags: ["soupe", "asiatique", "végétarien"], allergens: ["Soja"]
+  },
+  {
+    name: "Curry de légumes au lait de coco",
+    ingredients: ["Lait de coco", "Curry en poudre", "Courgette", "Carotte", "Poivron rouge", "Oignon jaune", "Ail", "Riz blanc"],
+    time: 30, estimatedCostPerPerson: 3.0,
+    utensils: ["Casserole", "Poêle"],
+    steps: ["Cuire le riz blanc et réserver.", "Faire revenir les légumes en dés dans un peu d'huile.", "Ajouter le curry en poudre, mélanger 1 minute.", "Verser le lait de coco, mijoter 15 minutes.", "Servir avec le riz."],
+    tags: ["végétarien", "vegan", "sans gluten", "indien"], allergens: []
+  },
+  {
+    name: "Salade de pommes de terre",
+    ingredients: ["Pomme de terre", "Oignon rouge", "Cornichon", "Moutarde", "Huile d'olive", "Vinaigre de cidre", "Persil"],
+    time: 25, estimatedCostPerPerson: 2.0,
+    utensils: ["Casserole", "Saladier"],
+    steps: ["Cuire les pommes de terre à l'eau salée, puis les couper en rondelles.", "Émincer l'oignon rouge et couper le cornichon en dés.", "Mélanger moutarde, huile d'olive et vinaigre de cidre.", "Assembler le tout avec le persil, assaisonner et servir tiède."],
+    tags: ["salade", "végétarien", "sans gluten", "économique"], allergens: ["Moutarde"]
+  },
+  {
+    name: "Tarte aux légumes rôtis",
+    ingredients: ["Pâte feuilletée", "Courgette", "Poivron rouge", "Aubergine", "Tomate", "Huile d'olive", "Herbes de Provence"],
+    time: 45, estimatedCostPerPerson: 3.5,
+    utensils: ["Four", "Plat à tarte", "Couteau"],
+    steps: ["Préchauffer le four à 190°C.", "Étaler la pâte feuilletée dans un moule.", "Couper les légumes en dés, les mélanger avec l'huile et les herbes.", "Disposer sur la pâte et cuire 25 minutes jusqu'à dorure."],
+    tags: ["végétarien", "français", "déjeuner"], allergens: ["Gluten"]
+  },
+  {
+    name: "Bouillon de légumes maison",
+    ingredients: ["Carotte", "Poireau", "Céleri", "Oignon jaune", "Ail", "Laurier", "Thym", "Sel", "Poivre"],
+    time: 60, estimatedCostPerPerson: 1.5,
+    utensils: ["Cocotte", "Couteau"],
+    steps: ["Laver et couper tous les légumes en morceaux.", "Mettre dans une grande cocotte avec l'eau.", "Porter à ébullition, écumer puis mijoter 45 minutes.", "Filtrer le bouillon et assaisonner de sel et poivre."],
+    tags: ["soupe", "vegan", "sans gluten", "économique"], allergens: []
+  },
+  {
+    name: "Poulet au miel et moutarde",
+    ingredients: ["Poulet", "Miel", "Moutarde", "Huile d'olive", "Ail", "Sel", "Poivre", "Riz blanc"],
+    time: 35, estimatedCostPerPerson: 4.5,
+    utensils: ["Poêle", "Casserole"],
+    steps: ["Cuire le riz blanc et réserver.", "Faire dorer le poulet en morceaux dans l'huile d'olive.", "Ajouter l'ail haché, le miel et la moutarde.", "Mijoter 15 minutes à feu doux en remuant.", "Servir le poulet avec sa sauce et le riz."],
+    tags: ["viande", "rapide", "sans gluten"], allergens: ["Moutarde"]
+  },
+  {
+    name: "Salade de lentilles et légumes",
+    ingredients: ["Lentilles vertes", "Carotte", "Oignon rouge", "Tomate", "Persil", "Citron", "Huile d'olive", "Sel", "Poivre"],
+    time: 30, estimatedCostPerPerson: 2.5,
+    utensils: ["Casserole", "Saladier"],
+    steps: ["Cuire les lentilles dans l'eau salée, égoutter et refroidir.", "Couper la carotte, la tomate et l'oignon en dés.", "Mélanger les lentilles avec les légumes et le persil.", "Assaisonner avec le jus de citron et l'huile d'olive."],
+    tags: ["salade", "vegan", "sans gluten", "santé"], allergens: []
+  },
+  {
+    name: "Crêpes salées au fromage",
+    ingredients: ["Farine de blé", "Lait", "Œufs", "Fromage râpé", "Beurre", "Sel"],
+    time: 25, estimatedCostPerPerson: 2.0,
+    utensils: ["Saladier", "Fouet", "Poêle"],
+    steps: ["Mélanger la farine, le lait, les œufs et le sel.", "Cuire des crêpes fines dans une poêle beurrée.", "Garnir chaque crêpe de fromage râpé.", "Plier et faire dorer légèrement au four.", "Servir chaud."],
+    tags: ["français", "rapide", "végétarien"], allergens: ["Gluten", "Lait", "Œufs"]
+  },
+  {
+    name: "Soupe de brocoli et cheddar",
+    ingredients: ["Brocoli", "Oignon jaune", "Ail", "Bouillon de légumes", "Fromage râpé", "Lait", "Beurre", "Poivre"],
+    time: 30, estimatedCostPerPerson: 2.75,
+    utensils: ["Casserole", "Mixeur plongeant"],
+    steps: ["Couper le brocoli en bouquets, émincer l'oignon et hacher l'ail.", "Faire revenir l'oignon et l'ail dans le beurre 3 minutes.", "Ajouter le brocoli et le bouillon, cuire 15 minutes.", "Mixer la soupe, ajouter le lait et le fromage râpé, mélanger jusqu'à fonte.", "Poivrer et servir chaud avec du pain."],
+    tags: ["soupe", "végétarien", "confort"], allergens: ["Lait"]
+  },
+  {
+    name: "Poulet au citron et ail",
+    ingredients: ["Poulet", "Citron", "Ail", "Huile d'olive", "Thym", "Pomme de terre", "Sel", "Poivre"],
+    time: 55, estimatedCostPerPerson: 4.75,
+    utensils: ["Four", "Plat à rôtir"],
+    steps: ["Préchauffer le four à 200°C.", "Disposer le poulet, les pommes de terre en quartiers, l'ail et le citron dans un plat.", "Arroser d'huile d'olive, ajouter le thym, saler et poivrer.", "Rôtir 45 minutes en arrosant à mi-cuisson.", "Laisser reposer 5 minutes avant de servir."],
+    tags: ["français", "famille", "sans gluten"], allergens: []
+  },
+  {
+    name: "Salade de riz au thon",
+    ingredients: ["Riz blanc", "Thon en boîte", "Tomate", "Maïs", "Œufs", "Huile d'olive", "Citron", "Persil"],
+    time: 25, estimatedCostPerPerson: 3.25,
+    utensils: ["Casserole", "Saladier"],
+    steps: ["Cuire le riz et les œufs durs, puis refroidir le riz.", "Couper la tomate en dés et égoutter le thon.", "Mélanger riz, thon, tomate, maïs et œufs coupés.", "Assaisonner d'huile d'olive et de jus de citron, ajouter le persil."],
+    tags: ["salade", "poisson", "économique"], allergens: ["Poissons", "Œufs"]
+  },
+  {
+    name: "Curry de pois chiches et épinards",
+    ingredients: ["Pois chiches", "Épinards", "Lait de coco", "Tomates concassées", "Oignon jaune", "Ail", "Curry en poudre", "Riz basmati"],
+    time: 30, estimatedCostPerPerson: 3.0,
+    utensils: ["Casserole", "Poêle"],
+    steps: ["Cuire le riz basmati et réserver.", "Faire revenir l'oignon et l'ail, ajouter le curry.", "Ajouter les pois chiches, les tomates et le lait de coco.", "Incorporer les épinards, mijoter 10 minutes.", "Servir avec le riz."],
+    tags: ["végétarien", "vegan", "sans gluten", "indien"], allergens: []
+  },
+  {
+    name: "Gratin de brocoli",
+    ingredients: ["Brocoli", "Lait", "Beurre", "Farine de blé", "Fromage râpé", "Noix de muscade", "Poivre"],
+    time: 40, estimatedCostPerPerson: 2.5,
+    utensils: ["Casserole", "Four", "Plat à gratin"],
+    steps: ["Cuire le brocoli 8 minutes dans l'eau bouillante, égoutter.", "Préparer une béchamel avec le beurre, la farine et le lait.", "Assaisonner de muscade, mélanger avec le brocoli.", "Verser dans un plat, parsemer de fromage.", "Gratiner 20 minutes à 200°C."],
+    tags: ["végétarien", "accompagnement", "économique"], allergens: ["Gluten", "Lait"]
+  },
+  {
+    name: "Poulet au gingembre et soja",
+    ingredients: ["Poulet", "Gingembre", "Sauce soja", "Ail", "Miel", "Huile de sésame", "Riz blanc", "Poivron rouge"],
+    time: 30, estimatedCostPerPerson: 4.25,
+    utensils: ["Poêle", "Casserole"],
+    steps: ["Cuire le riz blanc et réserver.", "Faire dorer le poulet en morceaux dans l'huile de sésame.", "Ajouter le gingembre râpé, l'ail haché et le poivron en lamelles.", "Verser la sauce soja et le miel, mijoter 10 minutes.", "Servir avec le riz."],
+    tags: ["asiatique", "viande", "sans gluten"], allergens: ["Soja", "Sésame"]
+  },
+  {
+    name: "Soupe de pois cassés",
+    ingredients: ["Pois cassés", "Carotte", "Oignon jaune", "Ail", "Bouillon de légumes", "Laurier", "Sel", "Poivre"],
+    time: 45, estimatedCostPerPerson: 1.75,
+    utensils: ["Casserole", "Mixeur plongeant"],
+    steps: ["Faire revenir l'oignon et l'ail dans un peu d'huile.", "Ajouter les pois cassés, la carotte en dés, le bouillon et le laurier.", "Porter à ébullition puis mijoter 35 minutes à feu doux.", "Retirer le laurier, mixer la soupe.", "Saler, poivrer et servir chaud."],
+    tags: ["soupe", "vegan", "sans gluten", "économique"], allergens: []
+  },
+  {
+    name: "Salade de quinoa aux légumes",
+    ingredients: ["Quinoa", "Courgette", "Poivron rouge", "Tomate", "Concombre", "Citron", "Huile d'olive", "Persil"],
+    time: 25, estimatedCostPerPerson: 3.5,
+    utensils: ["Casserole", "Saladier"],
+    steps: ["Cuire le quinoa, égoutter et laisser refroidir.", "Couper la courgette, le poivron, la tomate et le concombre en dés.", "Mélanger le quinoa avec les légumes et le persil.", "Assaisonner de jus de citron et d'huile d'olive."],
+    tags: ["salade", "végétarien", "vegan", "sans gluten", "santé"], allergens: []
+  },
+  {
+    name: "Pâtes au saumon et crème",
+    ingredients: ["Pâtes", "Saumon", "Crème fraîche", "Oignon jaune", "Ail", "Aneth", "Sel", "Poivre"],
+    time: 25, estimatedCostPerPerson: 5.5,
+    utensils: ["Casserole", "Poêle"],
+    steps: ["Cuire les pâtes al dente.", "Faire revenir l'oignon et l'ail dans un peu d'huile.", "Ajouter le saumon en morceaux, cuire 5 minutes.", "Verser la crème et l'aneth, mélanger.", "Incorporer les pâtes égouttées et servir."],
+    tags: ["poisson", "italien", "rapide"], allergens: ["Poissons", "Lait", "Gluten"]
+  },
+  {
+    name: "Gratin de pommes de terre au fromage",
+    ingredients: ["Pomme de terre", "Lait", "Beurre", "Fromage râpé", "Ail", "Noix de muscade", "Poivre"],
+    time: 50, estimatedCostPerPerson: 2.75,
+    utensils: ["Four", "Plat à gratin", "Casserole"],
+    steps: ["Préchauffer le four à 180°C.", "Disposer les pommes de terre en rondelles dans un plat avec l'ail.", "Verser le lait chaud, ajouter le beurre et le fromage.", "Assaisonner de muscade et de poivre.", "Cuire 40 minutes jusqu'à dorure."],
+    tags: ["végétarien", "confort", "économique"], allergens: ["Lait"]
+  },
+  {
+    name: "Soupe de tomates rôtis",
+    ingredients: ["Tomate", "Oignon jaune", "Ail", "Bouillon de légumes", "Huile d'olive", "Basilic frais", "Sel", "Poivre"],
+    time: 40, estimatedCostPerPerson: 2.25,
+    utensils: ["Four", "Casserole", "Mixeur plongeant"],
+    steps: ["Préchauffer le four à 200°C, disposer tomates, oignon et ail sur une plaque.", "Arroser d'huile d'olive, rôtir 25 minutes.", "Mixer les légumes rôtis avec le bouillon.", "Verser dans une casserole, réchauffer 10 minutes.", "Ajouter le basilic ciselé, saler, poivrer et servir."],
+    tags: ["soupe", "végétarien", "vegan", "sans gluten"], allergens: []
+  },
+  {
+    name: "Poulet au curry rouge",
+    ingredients: ["Poulet", "Curry rouge (pâte)", "Lait de coco", "Poivron rouge", "Basilic frais", "Riz jasmin", "Huile de sésame"],
+    time: 35, estimatedCostPerPerson: 4.5,
+    utensils: ["Wok", "Casserole"],
+    steps: ["Cuire le riz jasmin et réserver.", "Faire revenir la pâte de curry rouge dans l'huile de sésame.", "Ajouter le poulet en morceaux et faire dorer.", "Verser le lait de coco, mijoter 15 minutes.", "Ajouter le basilic, servir avec le riz."],
+    tags: ["asiatique", "viande", "sans gluten"], allergens: ["Soja", "Sésame"]
+  },
+  {
+    name: "Salade de chou et carottes",
+    ingredients: ["Chou frisé", "Carotte", "Vinaigre de cidre", "Huile d'olive", "Moutarde", "Miel", "Sel", "Poivre"],
+    time: 15, estimatedCostPerPerson: 1.75,
+    utensils: ["Saladier", "Râpe"],
+    steps: ["Râper le chou frisé et les carottes.", "Mélanger le vinaigre de cidre, l'huile d'olive, la moutarde et le miel.", "Verser la vinaigrette sur les légumes, saler et poivrer.", "Laisser reposer 15 minutes avant de servir."],
+    tags: ["salade", "végétarien", "vegan", "sans gluten", "économique"], allergens: ["Moutarde"]
+  },
+  {
+    name: "Riz au lait à la cannelle",
+    ingredients: ["Riz blanc", "Lait", "Sucre", "Cannelle", "Vanille"],
+    time: 40, estimatedCostPerPerson: 1.5,
+    utensils: ["Casserole", "Cuillère en bois"],
+    steps: ["Rincer le riz et le verser dans le lait avec la vanille.", "Porter doucement à frémissement puis cuire 35 minutes à feu doux en remuant souvent.", "Ajouter le sucre en fin de cuisson.", "Servir tiède ou froid avec un peu de cannelle."],
+    tags: ["dessert", "français", "économique"], allergens: ["Lait"]
+  },
+  {
+    name: "Muffins au chocolat",
+    ingredients: ["Farine de blé", "Cacao en poudre", "Sucre", "Œufs", "Lait", "Beurre", "Levure chimique", "Chocolat noir"],
+    time: 30, estimatedCostPerPerson: 2.0,
+    utensils: ["Four", "Saladier", "Moule à muffins"],
+    steps: ["Préchauffer le four à 180°C et beurrer les moules.", "Mélanger farine, cacao, sucre et levure.", "Ajouter les œufs, le lait et le beurre fondu, mélanger.", "Incorporer le chocolat concassé.", "Répartir dans les moules et cuire 20 minutes."],
+    tags: ["dessert", "goûter", "chocolat"], allergens: ["Gluten", "Lait", "Œufs"]
+  },
+  {
+    name: "Poulet tikka masala",
+    ingredients: ["Poulet", "Yaourt nature", "Curry en poudre", "Gingembre", "Ail", "Tomates concassées", "Lait de coco", "Oignon jaune", "Huile d'olive", "Riz basmati", "Coriandre fraîche", "Sel", "Poivre"],
+    time: 45, estimatedCostPerPerson: 5.5,
+    utensils: ["Poêle", "Casserole", "Saladier", "Couteau"],
+    steps: ["Mélanger le poulet en morceaux avec le yaourt, la moitié du curry, le gingembre et l'ail. Mariner 15 minutes.", "Cuire le riz basmati dans une casserole d'eau salée.", "Faire revenir l'oignon dans l'huile, ajouter le reste du curry et cuire 1 minute.", "Ajouter les tomates concassées et le lait de coco, mijoter 10 minutes.", "Faire dorer le poulet dans une poêle, puis l'ajouter à la sauce.", "Mijoter 15 minutes, parsemer de coriandre et servir avec le riz."],
+    tags: ["indien", "viande", "famille", "sans gluten"], allergens: ["Lait"]
+  },
+  {
+    name: "Bœuf bourguignon",
+    ingredients: ["Bœuf", "Vin rouge", "Carotte", "Oignon jaune", "Champignon de Paris", "Ail", "Bouillon cube", "Farine de blé", "Huile d'olive", "Lardons", "Sel", "Poivre", "Thym", "Laurier"],
+    time: 150, estimatedCostPerPerson: 7.5,
+    utensils: ["Cocotte", "Couteau", "Planche à découper", "Louche"],
+    steps: ["Couper le bœuf en cubes et les fariner légèrement.", "Faire dorer la viande dans l'huile d'olive, réserver.", "Faire revenir l'oignon, l'ail et les lardons.", "Ajouter les carottes en rondelles, le vin rouge et le bouillon.", "Remettre la viande, ajouter thym et laurier, couvrir et mijoter 2h.", "Ajouter les champignons pour les 25 dernières minutes.", "Rectifier l'assaisonnement et servir avec des pommes de terre."],
+    tags: ["français", "traditionnel", "confort", "famille"], allergens: ["Gluten", "Sulfites"]
+  },
+  {
+    name: "Ratatouille niçoise",
+    ingredients: ["Courgette", "Aubergine", "Tomate", "Poivron rouge", "Poivron vert", "Oignon jaune", "Ail", "Huile d'olive", "Thym", "Laurier", "Sel", "Poivre", "Basilic frais"],
+    time: 50, estimatedCostPerPerson: 3.0,
+    utensils: ["Cocotte", "Couteau", "Planche à découper"],
+    steps: ["Couper tous les légumes en morceaux réguliers.", "Faire revenir l'oignon et l'ail dans l'huile d'olive.", "Ajouter les poivrons, laisser cuire 5 minutes.", "Ajouter courgettes, aubergines, tomates, thym et laurier.", "Couvrir et mijoter 35 minutes en remuant.", "Rectifier l'assaisonnement, ajouter le basilic et servir."],
+    tags: ["français", "végétarien", "vegan", "sans gluten", "économique"], allergens: []
+  },
+  {
+    name: "Tiramisu",
+    ingredients: ["Mascarpone", "Œufs", "Sucre", "Café", "Biscuits à la cuillère", "Cacao en poudre", "Amaretto"],
+    time: 30, estimatedCostPerPerson: 3.5,
+    utensils: ["Saladier", "Fouet", "Plat à gratin", "Cafetière"],
+    steps: ["Préparer un café fort et le laisser refroidir avec l'amaretto.", "Séparer les blancs des jaunes d'œufs.", "Battre les jaunes avec le sucre jusqu'à blanchiment.", "Ajouter le mascarpone et mélanger jusqu'à consistance lisse.", "Monter les blancs en neige ferme et les incorporer délicatement.", "Tremper rapidement les biscuits dans le café.", "Alterner couches de biscuits et crème dans un plat.", "Saupoudrer de cacao, réfrigérer au moins 4 heures."],
+    tags: ["dessert", "italien", "classique"], allergens: ["Œufs", "Lait", "Gluten"]
+  },
+  {
+    name: "Paella valencienne",
+    ingredients: ["Riz arborio", "Poulet", "Crevettes", "Moules", "Petits pois", "Poivron rouge", "Tomates concassées", "Bouillon de volaille", "Paprika", "Safran", "Ail", "Huile d'olive", "Citron"],
+    time: 55, estimatedCostPerPerson: 7.5,
+    utensils: ["Grande poêle", "Casserole", "Cuillère en bois", "Couteau"],
+    steps: ["Faire dorer les morceaux de poulet dans l'huile d'olive.", "Ajouter le poivron et l'ail, faire revenir 3 minutes.", "Ajouter le riz, le paprika et le safran, mélanger 1 minute.", "Verser les tomates et le bouillon chaud, cuire à feu doux 20 minutes.", "Ajouter les petits pois, les crevettes et les moules.", "Poursuivre la cuisson 10 minutes jusqu'à ce que le riz soit tendre.", "Laisser reposer 5 minutes, servir avec du citron."],
+    tags: ["espagnol", "famille", "poisson"], allergens: ["Crustacés", "Mollusques", "Poissons"]
+  },
+  {
+    name: "Mousse au chocolat",
+    ingredients: ["Chocolat noir", "Œufs", "Sucre", "Beurre", "Sel"],
+    time: 25, estimatedCostPerPerson: 2.0,
+    utensils: ["Saladier", "Fouet", "Casserole", "Bain-marie"],
+    steps: ["Faire fondre le chocolat avec le beurre au bain-marie, laisser tiédir.", "Séparer les blancs des jaunes d'œufs.", "Incorporer les jaunes au chocolat fondu.", "Monter les blancs en neige ferme avec le sucre et une pincée de sel.", "Incorporer délicatement les blancs au chocolat en 3 fois.", "Répartir dans des ramequins et réfrigérer au moins 3 heures."],
+    tags: ["dessert", "français", "chocolat"], allergens: ["Œufs", "Lait"]
+  },
+  {
+    name: "Couscous royal",
+    ingredients: ["Semoule", "Agneau", "Poulet", "Merguez", "Pois chiches", "Carotte", "Navet", "Courgette", "Tomates concassées", "Oignon jaune", "Ail", "Cumin", "Ras el hanout", "Bouillon de légumes", "Huile d'olive"],
+    time: 90, estimatedCostPerPerson: 6.5,
+    utensils: ["Couscoussier", "Casserole", "Couteau", "Cuillère en bois"],
+    steps: ["Préparer le bouillon avec les légumes, les pois chiches, l'oignon, l'ail et les épices.", "Cuire l'agneau et le poulet dans le bouillon 45 minutes.", "Ajouter les merguez et les courgettes, mijoter 15 minutes.", "Préparer la semoule selon le paquet avec un filet d'huile.", "Servir la semoule avec la viande, les légumes et le bouillon."],
+    tags: ["maghrébin", "famille", "festif"], allergens: ["Gluten"]
+  },
+  {
+    name: "Crème brûlée",
+    ingredients: ["Crème liquide", "Jaune d'œuf", "Sucre", "Vanille", "Cassonade"],
+    time: 60, estimatedCostPerPerson: 2.5,
+    utensils: ["Four", "Ramequins", "Fouet", "Casserole"],
+    steps: ["Préchauffer le four à 150°C et chauffer la crème avec la vanille.", "Fouetter les jaunes avec le sucre jusqu'à blanchiment.", "Verser la crème chaude sur les jaunes en fouettant.", "Répartir dans les ramequins, cuire au bain-marie 40 minutes.", "Refroidir, saupoudrer de cassonade et caraméliser au chalumeau."],
+    tags: ["dessert", "français", "classique"], allergens: ["Œufs", "Lait"]
+  },
+  {
+    name: "Pad thaï aux crevettes",
+    ingredients: ["Nouilles de riz", "Crevettes", "Œufs", "Germes de soja", "Ciboule", "Cacahuète", "Sauce soja", "Sauce poisson", "Tamarin", "Sucre", "Citron vert", "Huile de sésame"],
+    time: 30, estimatedCostPerPerson: 5.0,
+    utensils: ["Wok", "Casserole", "Spatule", "Couteau"],
+    steps: ["Tremper les nouilles dans l'eau chaude 10 minutes, égoutter.", "Mélanger sauce soja, sauce poisson, tamarin et sucre.", "Faire chauffer l'huile de sésame, sauter les crevettes 3 minutes.", "Ajouter les œufs brouillés, les nouilles et la sauce.", "Incorporer les germes de soja et la ciboule.", "Servir avec cacahuètes concassées et quartier de citron vert."],
+    tags: ["thaï", "poisson", "rapide"], allergens: ["Crustacés", "Œufs", "Soja", "Sésame", "Arachides"]
+  },
+  {
+    name: "Goulash hongrois",
+    ingredients: ["Bœuf", "Oignon jaune", "Paprika", "Tomates concassées", "Poivron rouge", "Ail", "Bouillon de bœuf", "Huile d'olive", "Pomme de terre", "Carotte", "Crème fraîche", "Sel", "Poivre"],
+    time: 120, estimatedCostPerPerson: 6.0,
+    utensils: ["Cocotte", "Couteau", "Cuillère en bois"],
+    steps: ["Couper le bœuf en cubes, saler et poivrer.", "Faire revenir l'oignon et l'ail dans l'huile.", "Ajouter le paprika et la viande, faire dorer.", "Verser les tomates et le bouillon, mijoter 1h30.", "Ajouter les légumes en dés, cuire 30 minutes.", "Rectifier l'assaisonnement, servir avec de la crème."],
+    tags: ["hongrois", "confort", "famille"], allergens: ["Gluten"]
+  },
+  {
+    name: "Choucroute garnie",
+    ingredients: ["Choucroute", "Saucisse de Strasbourg", "Lard fumé", "Pomme de terre", "Oignon jaune", "Vin blanc", "Genièvre", "Laurier", "Beurre", "Sel", "Poivre"],
+    time: 90, estimatedCostPerPerson: 6.5,
+    utensils: ["Cocotte", "Couteau", "Cuillère en bois"],
+    steps: ["Rincer la choucroute, la faire revenir dans le beurre avec l'oignon.", "Ajouter le vin blanc, le genièvre et le laurier.", "Couvrir et mijoter 45 minutes.", "Ajouter les pommes de terre et le lard, cuire 20 minutes.", "Ajouter les saucisses, réchauffer 10 minutes.", "Servir chaud avec de la moutarde."],
+    tags: ["français", "alsacien", "famille"], allergens: ["Gluten", "Sulfites", "Moutarde"]
+  },
+  {
+    name: "Risotto aux fruits de mer",
+    ingredients: ["Riz arborio", "Crevettes", "Moules", "Calamars", "Bouillon de poisson", "Vin blanc", "Oignon jaune", "Ail", "Parmesan", "Beurre", "Huile d'olive", "Persil", "Sel", "Poivre"],
+    time: 40, estimatedCostPerPerson: 8.0,
+    utensils: ["Casserole", "Poêle", "Louche", "Couteau"],
+    steps: ["Faire revenir l'oignon et l'ail dans l'huile et le beurre.", "Ajouter le riz, mélanger jusqu'à ce qu'il soit nacré.", "Verser le vin blanc et laisser évaporer.", "Ajouter le bouillon chaud louche par louche en remuant.", "Cuire les fruits de mer à part dans une poêle.", "Incorporer les fruits de mer au riz crémeux avec le parmesan.", "Parsemer de persil et servir."],
+    tags: ["italien", "poisson", "confort"], allergens: ["Crustacés", "Mollusques", "Poissons", "Lait"]
+  },
+  {
+    name: "Cassoulet",
+    ingredients: ["Haricots blancs", "Confit de canard", "Saucisse de Toulouse", "Lard salé", "Tomates concassées", "Oignon jaune", "Ail", "Bouillon de volaille", "Thym", "Laurier", "Chapelure", "Sel", "Poivre"],
+    time: 180, estimatedCostPerPerson: 8.5,
+    utensils: ["Cocotte", "Casserole", "Four", "Couteau"],
+    steps: ["Faire tremper les haricots une nuit, puis les cuire 1h.", "Faire revenir l'oignon et l'ail, ajouter les tomates.", "Ajouter les haricots, le bouillon, le thym et le laurier.", "Disposer le confit et les saucisses dans une cocotte.", "Couvrir de haricots, parsemer de chapelure.", "Cuire au four 1h30 à 160°C.", "Laisser reposer 10 minutes avant de servir."],
+    tags: ["français", "traditionnel", "festif"], allergens: ["Gluten"]
+  },
+  {
+    name: "Pad thaï au poulet",
+    ingredients: ["Nouilles de riz", "Poulet", "Œufs", "Germes de soja", "Ciboule", "Cacahuète", "Sauce soja", "Sauce poisson", "Tamarin", "Sucre", "Citron vert", "Huile de sésame", "Ail"],
+    time: 30, estimatedCostPerPerson: 4.5,
+    utensils: ["Wok", "Casserole", "Spatule", "Couteau"],
+    steps: ["Tremper les nouilles dans l'eau chaude 10 minutes, égoutter.", "Mélanger sauce soja, sauce poisson, tamarin et sucre.", "Faire chauffer l'huile, sauter l'ail et le poulet en lamelles.", "Ajouter les œufs brouillés, les nouilles et la sauce.", "Incorporer les germes de soja et la ciboule.", "Servir avec cacahuètes concassées et quartier de citron vert."],
+    tags: ["thaï", "viande", "rapide"], allergens: ["Œufs", "Soja", "Sésame", "Arachides"]
+  },
+  {
+    name: "Sushi bowl",
+    ingredients: ["Riz pour sushi", "Saumon", "Avocat", "Concombre", "Carotte", "Sauce soja", "Vinaigre de riz", "Sucre", "Nori (algue)", "Sésame", "Gingembre"],
+    time: 30, estimatedCostPerPerson: 6.0,
+    utensils: ["Casserole", "Couteau", "Bol", "Râpe"],
+    steps: ["Cuire le riz, assaisonner avec vinaigre et sucre, laisser refroidir.", "Couper le saumon, l'avocat et le concombre en dés.", "Râper la carotte.", "Disposer le riz dans des bols, ajouter les garnitures.", "Arroser de sauce soja, parsemer de sésame et de nori.", "Servir avec du gingembre mariné."],
+    tags: ["japonais", "poisson", "santé"], allergens: ["Poissons", "Soja", "Sésame"]
+  },
+  {
+    name: "Tajine d'agneau aux pruneaux",
+    ingredients: ["Agneau", "Pruneaux", "Oignon jaune", "Ail", "Gingembre", "Cannelle", "Miel", "Amande", "Huile d'olive", "Bouillon de volaille", "Coriandre fraîche", "Sel", "Poivre"],
+    time: 90, estimatedCostPerPerson: 7.0,
+    utensils: ["Tajine", "Cocotte", "Couteau", "Cuillère en bois"],
+    steps: ["Faire dorer l'agneau en morceaux dans l'huile.", "Ajouter l'oignon, l'ail, le gingembre et la cannelle.", "Verser le bouillon, couvrir et mijoter 1 heure.", "Ajouter les pruneaux et le miel, cuire 20 minutes.", "Parsemer d'amandes et de coriandre, servir avec de la semoule."],
+    tags: ["maghrébin", "famille", "festif"], allergens: ["Fruits à coque"]
+  },
+  {
+    name: "Poulet au citron et olives",
+    ingredients: ["Poulet", "Citron", "Olives", "Oignon jaune", "Ail", "Gingembre", "Safran", "Bouillon de volaille", "Huile d'olive", "Coriandre fraîche", "Sel", "Poivre"],
+    time: 60, estimatedCostPerPerson: 5.5,
+    utensils: ["Tajine", "Cocotte", "Couteau"],
+    steps: ["Faire dorer le poulet en morceaux dans l'huile.", "Ajouter l'oignon, l'ail et le gingembre, faire revenir.", "Verser le bouillon et le safran, couvrir et mijoter 40 minutes.", "Ajouter le citron en quartiers et les olives, cuire 15 minutes.", "Parsemer de coriandre et servir avec de la semoule."],
+    tags: ["maghrébin", "viande", "sans gluten"], allergens: []
+  },
+  {
+    name: "Gâteau au chocolat",
+    ingredients: ["Chocolat noir", "Beurre", "Sucre", "Œufs", "Farine de blé", "Cacao en poudre", "Levure chimique", "Sel"],
+    time: 45, estimatedCostPerPerson: 2.5,
+    utensils: ["Four", "Saladier", "Casserole", "Moule à gâteau"],
+    steps: ["Préchauffer le four à 180°C et beurrer le moule.", "Faire fondre le chocolat avec le beurre au bain-marie.", "Fouetter les œufs avec le sucre jusqu'à blanchiment.", "Incorporer le chocolat tiédi, puis la farine, le cacao et la levure.", "Verser dans le moule, cuire 25 minutes.", "Laisser refroidir avant de démouler."],
+    tags: ["dessert", "chocolat", "français"], allergens: ["Œufs", "Lait", "Gluten"]
+  },
+  {
+    name: "Soupe à l'oignon",
+    ingredients: ["Oignon jaune", "Beurre", "Farine de blé", "Bouillon de bœuf", "Vin blanc", "Pain", "Fromage râpé", "Thym", "Sel", "Poivre"],
+    time: 50, estimatedCostPerPerson: 3.0,
+    utensils: ["Casserole", "Four", "Couteau", "Plat à gratin"],
+    steps: ["Émincer les oignons et les faire revenir dans le beurre 20 minutes.", "Saupoudrer de farine, mélanger 1 minute.", "Verser le vin blanc et le bouillon, ajouter le thym.", "Mijoter 20 minutes, saler et poivrer.", "Verser dans des bols, déposer du pain et du fromage.", "Gratiner au four 5 minutes et servir."],
+    tags: ["soupe", "français", "confort"], allergens: ["Gluten", "Lait"]
+  },
+  {
+    name: "Quiche lorraine",
+    ingredients: ["Pâte brisée", "Lardons", "Œufs", "Crème fraîche", "Lait", "Fromage râpé", "Noix de muscade", "Poivre", "Sel"],
+    time: 55, estimatedCostPerPerson: 3.75,
+    utensils: ["Four", "Moule à tarte", "Saladier", "Fouet", "Poêle"],
+    steps: ["Préchauffer le four à 180°C et foncer le moule avec la pâte.", "Faire dorer les lardons à la poêle puis les répartir sur la pâte.", "Fouetter les œufs avec la crème, le lait, la muscade et le poivre.", "Verser dans le moule, ajouter le fromage râpé.", "Cuire 35 minutes jusqu'à ce que la garniture soit prise.", "Laisser tiédir 10 minutes avant de servir."],
+    tags: ["français", "famille", "déjeuner"], allergens: ["Gluten", "Œufs", "Lait"]
+  },
+  {
+    name: "Gratin dauphinois",
+    ingredients: ["Pomme de terre", "Crème fraîche", "Lait", "Ail", "Noix de muscade", "Sel", "Poivre", "Beurre"],
+    time: 75, estimatedCostPerPerson: 2.5,
+    utensils: ["Four", "Plat à gratin", "Couteau", "Casserole"],
+    steps: ["Préchauffer le four à 160°C et beurrer le plat.", "Éplucher et couper les pommes de terre en fines rondelles.", "Frotter le plat avec l'ail, disposer les rondelles.", "Mélanger crème et lait, assaisonner de muscade, sel et poivre.", "Verser sur les pommes de terre, parsemer de beurre.", "Cuire 1 heure jusqu'à dorure et tendreté."],
+    tags: ["français", "végétarien", "confort"], allergens: ["Lait"]
+  },
+  {
+    name: "Poulet basquaise",
+    ingredients: ["Poulet", "Poivron rouge", "Poivron vert", "Tomates concassées", "Oignon jaune", "Ail", "Huile d'olive", "Riz blanc", "Thym", "Sel", "Poivre"],
+    time: 55, estimatedCostPerPerson: 4.5,
+    utensils: ["Cocotte", "Casserole", "Couteau"],
+    steps: ["Faire dorer les morceaux de poulet dans l'huile.", "Ajouter l'oignon, les poivrons et l'ail émincés, faire revenir.", "Verser les tomates et le thym, couvrir et mijoter 35 minutes.", "Cuire le riz à part dans l'eau salée.", "Servir le poulet et sa sauce avec le riz."],
+    tags: ["français", "famille", "sans gluten"], allergens: []
+  },
+  {
+    name: "Salade niçoise",
+    ingredients: ["Thon en boîte", "Œufs", "Tomate", "Concombre", "Laitue", "Haricots verts", "Olives", "Huile d'olive", "Vinaigre de cidre", "Anchois", "Sel", "Poivre"],
+    time: 25, estimatedCostPerPerson: 4.5,
+    utensils: ["Casserole", "Saladier", "Couteau"],
+    steps: ["Cuire les œufs 9 minutes et les haricots verts jusqu'à tendreté.", "Couper les tomates, le concombre et les œufs refroidis.", "Disposer la laitue, les légumes, le thon égoutté et les haricots.", "Ajouter les olives et les anchois.", "Assaisonner d'huile d'olive et de vinaigre."],
+    tags: ["salade", "français", "poisson", "sans gluten"], allergens: ["Poissons", "Œufs"]
+  },
+  {
+    name: "Crêpes sucrées",
+    ingredients: ["Farine de blé", "Lait", "Œufs", "Beurre", "Sucre", "Sel", "Vanille"],
+    time: 30, estimatedCostPerPerson: 1.75,
+    utensils: ["Saladier", "Fouet", "Poêle", "Louche"],
+    steps: ["Mélanger la farine, le sucre et le sel.", "Ajouter les œufs puis le lait progressivement en fouettant.", "Incorporer le beurre fondu et la vanille.", "Laisser reposer la pâte 15 minutes.", "Cuire de fines crêpes dans une poêle beurrée."],
+    tags: ["dessert", "petit déjeuner", "français", "sucré"], allergens: ["Gluten", "Lait", "Œufs"]
+  },
+  {
+    name: "Boeuf bourguignon",
+    ingredients: ["Bœuf", "Vin rouge", "Carotte", "Oignon jaune", "Champignon de Paris", "Ail", "Bouillon cube", "Farine de blé", "Huile d'olive", "Lardons", "Sel", "Poivre", "Thym", "Laurier"],
+    time: 150, estimatedCostPerPerson: 7.5,
+    utensils: ["Cocotte", "Couteau", "Planche à découper", "Louche"],
+    steps: ["Couper le bœuf en cubes et les fariner légèrement.", "Faire dorer la viande dans l'huile, réserver.", "Faire revenir l'oignon, l'ail et les lardons.", "Ajouter les carottes, le vin rouge et le bouillon.", "Remettre la viande, ajouter thym et laurier, mijoter 2h.", "Ajouter les champignons pour les 25 dernières minutes.", "Rectifier et servir avec des pommes de terre."],
+    tags: ["français", "traditionnel", "confort", "famille"], allergens: ["Gluten", "Sulfites"]
+  },
+  {
+    name: "Carbonade flamande",
+    ingredients: ["Bœuf", "Oignon jaune", "Bière brune", "Pain d'épices", "Moutarde", "Cassonade", "Vinaigre de cidre", "Bouillon de bœuf", "Thym", "Laurier", "Beurre", "Sel", "Poivre"],
+    time: 150, estimatedCostPerPerson: 6.5,
+    utensils: ["Cocotte", "Couteau", "Cuillère en bois"],
+    steps: ["Couper le bœuf en cubes et les faire dorer dans le beurre.", "Faire revenir les oignons émincés jusqu'à caramélisation.", "Ajouter la viande, le pain d'épices tartiné de moutarde.", "Verser la bière et le bouillon, ajouter cassonade et vinaigre.", "Ajouter thym et laurier, couvrir et mijoter 2h.", "Rectifier l'assaisonnement et servir avec des frites."],
+    tags: ["belge", "confort", "famille"], allergens: ["Gluten", "Moutarde", "Sulfites"]
+  },
+  {
+    name: "Moussaka",
+    ingredients: ["Aubergine", "Bœuf haché", "Tomates concassées", "Oignon jaune", "Ail", "Lait", "Beurre", "Farine de blé", "Œufs", "Fromage râpé", "Cannelle", "Huile d'olive", "Sel", "Poivre"],
+    time: 80, estimatedCostPerPerson: 5.5,
+    utensils: ["Four", "Plat à gratin", "Poêle", "Casserole", "Fouet"],
+    steps: ["Couper les aubergines en tranches, les huiler et les faire dorer au four.", "Faire revenir oignon, ail et bœuf, ajouter les tomates et la cannelle, mijoter 20 min.", "Préparer une béchamel avec beurre, farine et lait, laisser tiédir et incorporer les œufs.", "Monter aubergines, viande et béchamel dans un plat.", "Parsemer de fromage, cuire 35 minutes à 180°C."],
+    tags: ["grec", "famille", "confort"], allergens: ["Lait", "Gluten", "Œufs"]
+  },
+  {
+    name: "Poke bowl au saumon",
+    ingredients: ["Riz pour sushi", "Saumon", "Avocat", "Concombre", "Carotte", "Edamame", "Sauce soja", "Vinaigre de riz", "Huile de sésame", "Sésame", "Gingembre", "Nori (algue)"],
+    time: 25, estimatedCostPerPerson: 6.0,
+    utensils: ["Casserole", "Couteau", "Bol", "Râpe"],
+    steps: ["Cuire le riz, assaisonner avec vinaigre de riz, laisser refroidir.", "Couper le saumon et l'avocat en cubes, le concombre en rondelles.", "Râper la carotte, préparer les edamame.", "Disposer le riz dans des bols, ajouter les garnitures.", "Arroser de sauce soja et d'huile de sésame.", "Parsemer de sésame et de nori, servir avec gingembre."],
+    tags: ["hawaïen", "poisson", "santé"], allergens: ["Poissons", "Soja", "Sésame"]
+  },
+  {
+    name: "Soupe de poissons à la rouille",
+    ingredients: ["Poissons variés", "Fumet de poisson", "Tomates concassées", "Oignon jaune", "Ail", "Safran", "Huile d'olive", "Pain", "Aïoli", "Sel", "Poivre"],
+    time: 45, estimatedCostPerPerson: 5.5,
+    utensils: ["Cocotte", "Couteau", "Mixeur plongeant"],
+    steps: ["Faire revenir l'oignon et l'ail dans l'huile d'olive.", "Ajouter les tomates et le safran, cuire 5 minutes.", "Verser le fumet, porter à ébullition.", "Ajouter les poissons en morceaux, mijoter 15 minutes.", "Mixer légèrement, rectifier l'assaisonnement.", "Servir avec du pain grillé et de l'aïoli."],
+    tags: ["soupe", "poisson", "français", "méditerranéen"], allergens: ["Poissons", "Œufs", "Gluten"]
+  },
+  {
+    name: "Tarte tatin",
+    ingredients: ["Pomme", "Pâte feuilletée", "Beurre", "Sucre", "Cannelle"],
+    time: 60, estimatedCostPerPerson: 2.5,
+    utensils: ["Four", "Moule à tarte", "Couteau", "Casserole"],
+    steps: ["Préchauffer le four à 180°C.", "Éplucher et couper les pommes en quartiers.", "Caraméliser le sucre avec le beurre dans un moule.", "Disposer les pommes serrées, saupoudrer de cannelle.", "Couvrir de pâte feuilletée en rentrant les bords.", "Cuire 35 minutes jusqu'à dorure.", "Démouler à chaud et laisser refroidir."],
+    tags: ["dessert", "français", "classique"], allergens: ["Gluten", "Lait"]
+  },
 ];
 
 const RECIPE_DETAILS_DB = {
@@ -1293,7 +1835,6 @@ const RECIPE_DETAILS_DB = {
   "Endives au jambon": { prepTime: 15, cookTime: 40, amounts: ["4 pièces", "4 tranches", "300 ml", "25 g", "25 g", "60 g", "1 g"] },
   "Velouté de potimarron": { prepTime: 10, cookTime: 30, amounts: ["500 g", "200 g", "1 pièce", "700 ml", "100 ml", "15 ml", "1 g"] },
   "Salade de lentilles et feta": { prepTime: 15, cookTime: 15, amounts: ["160 g", "80 g", "1 pièce", "1/2 pièce", "5 g", "1/2 pièce", "15 ml", "1 g"] },
-  "Gratin de courgettes au riz": { prepTime: 15, cookTime: 30, amounts: ["2 pièces", "120 g", "2 pièces", "100 ml", "60 g", "1 pièce", "1 g"] },
   "Galettes de pommes de terre": { prepTime: 15, cookTime: 15, amounts: ["500 g", "1 pièce", "30 g", "1/2 pièce", "30 ml", "2 g", "1 g"] },
   "Pommes de terre sautées à l'ail": { prepTime: 10, cookTime: 25, amounts: ["500 g", "2 gousses", "5 g", "15 ml", "15 g", "2 g", "1 g"] },
   "Tomates mozzarella au basilic": { prepTime: 10, cookTime: 0, amounts: ["2 pièces", "125 g", "8 feuilles", "15 ml", "5 ml", "1 g"] },
@@ -1310,7 +1851,7 @@ const RECIPE_DETAILS_DB = {
   "Taboulé frais": { prepTime: 20, cookTime: 5, amounts: ["150 g", "2 pièces", "1/2 pièce", "1 pièce", "15 g", "10 g", "20 ml", "1/2 pièce"] },
   "Salade de chèvre chaud": { prepTime: 10, cookTime: 5, amounts: ["100 g", "100 g", "4 tranches", "15 g", "30 g", "15 ml", "10 ml"] },
   "Curry de patate douce et pois chiches": { prepTime: 15, cookTime: 25, amounts: ["300 g", "240 g", "200 ml", "300 g", "1 pièce", "2 gousses", "8 g", "150 g"] },
-  "Riz cantonais maison": { prepTime: 10, cookTime: 15, amounts: ["180 g", "2 pièces", "100 g", "60 g", "1/2 pièce", "15 ml", "15 ml"] },
+  "Riz cantonais maison": { prepTime: 10, cookTime: 15, amounts: ["200 g", "2 pièces", "100 g", "80 g", "1 pièce", "20 ml", "10 ml"] },
   "Nouilles sautées aux légumes": { prepTime: 10, cookTime: 15, amounts: ["150 g", "150 g", "1 pièce", "100 g", "20 ml", "5 g", "10 ml", "5 g"] },
   "Soupe miso au tofu": { prepTime: 10, cookTime: 10, amounts: ["120 g", "20 g", "1 feuille", "100 g", "1/2 pièce", "10 ml", "600 ml"] },
   "Bowl de saumon et avocat": { prepTime: 15, cookTime: 15, amounts: ["200 g", "150 g", "1 pièce", "1/2 pièce", "15 ml", "1/2 pièce", "5 g"] },
@@ -1339,14 +1880,85 @@ const RECIPE_DETAILS_DB = {
   "Pudding de chia à la mangue": { prepTime: 10, cookTime: 0, amounts: ["25 g", "200 ml", "1 pièce", "10 g", "1/2 pièce"] },
   "Smoothie mangue-coco": { prepTime: 5, cookTime: 0, amounts: ["1 pièce", "150 ml", "1 pièce", "1/2 pièce", "5 g"] },
   "Œufs brouillés aux champignons": { prepTime: 5, cookTime: 10, amounts: ["3 pièces", "100 g", "10 g", "20 ml", "5 g", "1 g"] },
-  "Soupe de carottes au cumin": { prepTime: 10, cookTime: 25, amounts: ["400 g", "150 g", "1 pièce", "700 ml", "3 g", "80 ml", "15 ml"] },
+  "Soupe de carottes au cumin": { prepTime: 10, cookTime: 25, amounts: ["500 g", "1 pièce", "4 g", "750 ml", "15 ml", "2 g", "1 g"] },
   "Gratin de brocoli et pommes de terre": { prepTime: 15, cookTime: 35, amounts: ["250 g", "400 g", "150 ml", "70 g", "1 gousse", "1 g"] },
   "Salade de riz au thon et maïs": { prepTime: 15, cookTime: 10, amounts: ["160 g", "120 g", "100 g", "1 pièce", "1/2 pièce", "1/2 pièce", "15 ml", "5 g"] },
   "Omelette aux épinards et feta": { prepTime: 8, cookTime: 10, amounts: ["3 pièces", "100 g", "60 g", "1/2 pièce", "10 ml", "1 g"] },
   "Tofu sauté au gingembre": { prepTime: 12, cookTime: 18, amounts: ["200 g", "20 ml", "8 g", "1 gousse", "1 pièce", "150 g", "10 ml"] },
   "Sardines grillées au citron": { prepTime: 10, cookTime: 20, amounts: ["300 g", "1 pièce", "1 gousse", "5 g", "15 ml", "400 g", "1 g"] },
   "Poires pochées au chocolat": { prepTime: 10, cookTime: 25, amounts: ["2 pièces", "100 g", "50 g", "1 g", "500 ml"] },
-  "Milkshake banane-vanille": { prepTime: 5, cookTime: 0, amounts: ["1 pièce", "200 ml", "2 ml", "10 g", "100 g"] }
+  "Milkshake banane-vanille": { prepTime: 5, cookTime: 0, amounts: ["1 pièce", "200 ml", "2 ml", "10 g", "100 g"] },
+  "Pâtes au poulet et crème": { prepTime: 10, cookTime: 15, amounts: ["180 g", "200 g", "100 ml", "1 pièce", "1 gousse", "15 ml", "30 g", "2 g", "1 g"] },
+  "Soupe de poisson bretonne": { prepTime: 12, cookTime: 28, amounts: ["300 g", "120 g", "1 pièce", "300 g", "200 g", "2 gousses", "500 ml", "15 ml", "5 g"] },
+  "Curry de crevettes au lait de coco": { prepTime: 8, cookTime: 17, amounts: ["200 g", "200 ml", "8 g", "1 pièce", "2 gousses", "10 g", "150 g", "15 ml", "1/2 pièce"] },
+  "Salade de pâtes au thon": { prepTime: 12, cookTime: 8, amounts: ["160 g", "120 g", "2 pièces", "1/2 pièce", "80 g", "15 ml", "1/2 pièce", "5 g"] },
+  "Gratin de courgettes": { prepTime: 12, cookTime: 28, amounts: ["4 pièces", "3 pièces", "100 ml", "80 g", "1 pièce", "1 gousse", "15 ml", "1 g"] },
+  "Biryani de poulet": { prepTime: 20, cookTime: 40, amounts: ["300 g", "180 g", "1 pièce", "100 g", "8 g", "10 g", "2 gousses", "15 ml", "1 pincée"] },
+  "Riz au poulet et légumes": { prepTime: 10, cookTime: 20, amounts: ["150 g", "200 g", "1 pièce", "80 g", "1 pièce", "15 ml", "15 ml", "2 g"] },
+  "Tajine de poulet aux citrons confits": { prepTime: 15, cookTime: 55, amounts: ["600 g", "1 pièce", "80 g", "1 pièce", "2 gousses", "10 g", "4 g", "15 ml", "400 ml"] },
+  "Poulet au curry et riz": { prepTime: 10, cookTime: 25, amounts: ["250 g", "8 g", "200 ml", "1 pièce", "2 gousses", "150 g", "15 ml", "2 g"] },
+  "Soupe de courge butternut": { prepTime: 12, cookTime: 28, amounts: ["500 g", "200 g", "1 pièce", "600 ml", "80 ml", "15 ml", "1 g"] },
+  "Crème brûlée à la vanille": { prepTime: 15, cookTime: 45, amounts: ["400 ml", "4 pièces", "60 g", "2 ml"] },
+  "Tarte au citron meringuée": { prepTime: 20, cookTime: 40, amounts: ["1 rouleau", "3 pièces", "150 g", "3 pièces", "80 g", "20 g"] },
+  "Gratin de pâtes aux légumes": { prepTime: 12, cookTime: 28, amounts: ["180 g", "1 pièce", "1 pièce", "150 g", "250 ml", "20 g", "20 g", "80 g"] },
+  "Poulet tandoori au four": { prepTime: 25, cookTime: 25, amounts: ["600 g", "150 g", "8 g", "10 g", "2 gousses", "1 pièce", "15 ml", "150 g"] },
+  "Poulet tikka masala": { prepTime: 20, cookTime: 25, amounts: ["400 g", "150 g", "8 g", "10 g", "3 gousses", "400 g", "200 ml", "1 pièce", "15 ml", "180 g", "10 g", "2 g", "1 g"] },
+  "Carbonade flamande": { prepTime: 50, cookTime: 100, amounts: ["700 g", "4 pièces", "500 ml", "4 tranches", "30 g", "20 g", "15 ml", "300 ml", "2 g", "1 pièce", "30 g", "2 g", "1 g"] },
+  "Moussaka": { prepTime: 26, cookTime: 54, amounts: ["3 pièces", "400 g", "300 g", "2 pièces", "3 gousses", "400 ml", "40 g", "30 g", "2 pièces", "80 g", "2 g", "30 ml", "2 g", "1 g"] },
+  "Poke bowl au saumon": { prepTime: 10, cookTime: 15, amounts: ["200 g", "250 g", "1 pièce", "1 pièce", "1 pièce", "80 g", "20 ml", "30 ml", "10 ml", "5 g", "20 g", "5 g"] },
+  "Soupe de poissons à la rouille": { prepTime: 15, cookTime: 30, amounts: ["500 g", "750 ml", "200 g", "2 pièces", "4 gousses", "1 pincée", "20 ml", "4 tranches", "60 g", "2 g", "1 g"] },
+  "Tarte tatin": { prepTime: 20, cookTime: 40, amounts: ["6 pièces", "1 rouleau", "80 g", "120 g", "2 g"] },
+  "Boeuf bourguignon": { prepTime: 50, cookTime: 100, amounts: ["600 g", "500 ml", "3 pièces", "2 pièces", "200 g", "3 gousses", "1 cube", "20 g", "30 ml", "100 g", "2 g", "1 g", "2 g", "1 pièce"] },
+  "Tiramisu": { prepTime: 10, cookTime: 20, amounts: ["500 g", "4 pièces", "80 g", "200 ml", "24 pièces", "20 g", "30 ml"] },
+  "Cassoulet": { prepTime: 60, cookTime: 120, amounts: ["400 g", "4 cuisses", "300 g", "200 g", "200 g", "2 pièces", "4 gousses", "500 ml", "2 g", "1 pièce", "60 g", "2 g", "1 g"] },
+  "Quiche lorraine": { prepTime: 18, cookTime: 37, amounts: ["1 rouleau", "100 g", "3 pièces", "150 ml", "100 ml", "80 g", "1 g", "1 g", "2 g"] },
+  "Gratin dauphinois": { prepTime: 25, cookTime: 50, amounts: ["800 g", "250 ml", "150 ml", "2 gousses", "1 g", "2 g", "1 g", "20 g"] },
+  "Poulet basquaise": { prepTime: 18, cookTime: 37, amounts: ["800 g", "2 pièces", "1 pièce", "300 g", "2 pièces", "3 gousses", "30 ml", "200 g", "2 g", "2 g", "1 g"] },
+  "Salade niçoise": { prepTime: 10, cookTime: 15, amounts: ["160 g", "3 pièces", "3 pièces", "1 pièce", "100 g", "150 g", "60 g", "30 ml", "15 ml", "4 filets", "2 g", "1 g"] },
+  "Crêpes sucrées": { prepTime: 10, cookTime: 20, amounts: ["125 g", "250 ml", "2 pièces", "30 g", "20 g", "1 pincée", "2 ml"] },
+  "Goulash hongrois": { prepTime: 40, cookTime: 80, amounts: ["600 g", "3 pièces", "15 g", "200 g", "2 pièces", "3 gousses", "500 ml", "20 ml", "400 g", "2 pièces", "80 ml", "2 g", "1 g"] },
+  "Choucroute garnie": { prepTime: 30, cookTime: 60, amounts: ["800 g", "300 g", "200 g", "600 g", "2 pièces", "200 ml", "5 baies", "2 pièces", "30 g", "2 g", "1 g"] },
+  "Risotto aux fruits de mer": { prepTime: 13, cookTime: 27, amounts: ["180 g", "150 g", "200 g", "150 g", "700 ml", "100 ml", "1 pièce", "2 gousses", "40 g", "20 g", "15 ml", "5 g", "2 g", "1 g"] },
+  "Pad thaï au poulet": { prepTime: 10, cookTime: 20, amounts: ["200 g", "300 g", "2 pièces", "100 g", "3 tiges", "40 g", "20 ml", "15 ml", "15 g", "10 g", "1 pièce", "15 ml", "2 gousses"] },
+  "Sushi bowl": { prepTime: 10, cookTime: 20, amounts: ["200 g", "200 g", "1 pièce", "1 pièce", "1 pièce", "20 ml", "30 ml", "10 g", "5 g", "5 g", "20 g"] },
+  "Tajine d'agneau aux pruneaux": { prepTime: 30, cookTime: 60, amounts: ["700 g", "150 g", "2 pièces", "3 gousses", "15 g", "3 g", "20 g", "60 g", "20 ml", "400 ml", "10 g", "2 g", "1 g"] },
+  "Poulet au citron et olives": { prepTime: 20, cookTime: 40, amounts: ["800 g", "2 pièces", "100 g", "2 pièces", "3 gousses", "10 g", "1 pincée", "400 ml", "20 ml", "10 g", "2 g", "1 g"] },
+  "Gâteau au chocolat": { prepTime: 15, cookTime: 30, amounts: ["200 g", "120 g", "150 g", "4 pièces", "100 g", "30 g", "6 g", "1 pincée"] },
+  "Soupe à l'oignon": { prepTime: 16, cookTime: 34, amounts: ["6 pièces", "40 g", "15 g", "1 L", "100 ml", "4 tranches", "80 g", "2 g", "2 g", "1 g"] },
+  "Couscous royal": { prepTime: 30, cookTime: 60, amounts: ["300 g", "300 g", "300 g", "200 g", "240 g", "3 pièces", "2 pièces", "2 pièces", "200 g", "2 pièces", "3 gousses", "4 g", "6 g", "1 L", "20 ml"] },
+  "Crème brûlée": { prepTime: 20, cookTime: 40, amounts: ["400 ml", "5 pièces", "60 g", "2 gousses", "40 g"] },
+  "Pad thaï aux crevettes": { prepTime: 10, cookTime: 20, amounts: ["200 g", "250 g", "2 pièces", "100 g", "3 tiges", "40 g", "20 ml", "15 ml", "15 g", "10 g", "1 pièce", "15 ml"] },
+  "Paella valencienne": { prepTime: 18, cookTime: 37, amounts: ["300 g", "400 g", "200 g", "300 g", "100 g", "2 pièces", "200 g", "800 ml", "5 g", "1 pincée", "3 gousses", "30 ml", "1 pièce"] },
+  "Mousse au chocolat": { prepTime: 10, cookTime: 15, amounts: ["200 g", "4 pièces", "60 g", "30 g", "1 pincée"] },
+  "Bœuf bourguignon": { prepTime: 50, cookTime: 100, amounts: ["600 g", "500 ml", "3 pièces", "2 pièces", "200 g", "3 gousses", "1 pièce", "20 g", "30 ml", "100 g", "2 g", "1 g", "2 g", "1 pièce"] },
+  "Ratatouille niçoise": { prepTime: 16, cookTime: 34, amounts: ["2 pièces", "1 pièce", "4 pièces", "1 pièce", "1 pièce", "2 pièces", "3 gousses", "40 ml", "2 g", "1 pièce", "2 g", "1 g", "10 g"] },
+  "Poulet au paprika et riz": { prepTime: 10, cookTime: 20, amounts: ["400 g", "8 g", "1 pièce", "2 gousses", "200 g", "15 ml", "2 g", "1 g"] },
+  "Salade de concombre et yaourt": { prepTime: 5, cookTime: 5, amounts: ["1 pièce", "200 g", "2 gousses", "5 g", "15 ml", "1/2 pièce", "2 g", "1 g"] },
+  "Omelette au fromage et herbes": { prepTime: 5, cookTime: 5, amounts: ["4 pièces", "50 ml", "80 g", "5 g", "5 g", "15 g", "2 g", "1 g"] },
+  "Pâtes à l'ail et huile d'olive": { prepTime: 5, cookTime: 10, amounts: ["180 g", "4 gousses", "30 ml", "5 g", "1 g", "2 g", "1 g"] },
+  "Soupe miso aux légumes": { prepTime: 6, cookTime: 14, amounts: ["30 g", "200 g", "5 g", "1 pièce", "1 pièce", "750 ml", "15 ml"] },
+  "Curry de légumes au lait de coco": { prepTime: 10, cookTime: 20, amounts: ["250 ml", "8 g", "1 pièce", "1 pièce", "1 pièce", "1 pièce", "2 gousses", "180 g"] },
+  "Salade de pommes de terre": { prepTime: 8, cookTime: 17, amounts: ["500 g", "1 pièce", "40 g", "15 g", "15 ml", "15 ml", "5 g"] },
+  "Tarte aux légumes rôtis": { prepTime: 15, cookTime: 30, amounts: ["1 rouleau", "1 pièce", "1 pièce", "1 pièce", "2 pièces", "20 ml", "2 g"] },
+  "Bouillon de légumes maison": { prepTime: 20, cookTime: 40, amounts: ["1 pièce", "1 pièce", "2 branches", "1 pièce", "2 gousses", "1 pièce", "2 g", "2 g", "1 g"] },
+  "Poulet au miel et moutarde": { prepTime: 11, cookTime: 24, amounts: ["400 g", "20 g", "20 g", "15 ml", "2 gousses", "2 g", "1 g", "180 g"] },
+  "Salade de lentilles et légumes": { prepTime: 10, cookTime: 20, amounts: ["160 g", "1 pièce", "1 pièce", "2 pièces", "5 g", "1/2 pièce", "15 ml", "2 g", "1 g"] },
+  "Crêpes salées au fromage": { prepTime: 8, cookTime: 17, amounts: ["125 g", "250 ml", "2 pièces", "80 g", "20 g", "2 g"] },
+  "Soupe de brocoli et cheddar": { prepTime: 10, cookTime: 20, amounts: ["400 g", "1 pièce", "2 gousses", "500 ml", "80 g", "120 ml", "15 g", "1 g"] },
+  "Poulet au citron et ail": { prepTime: 18, cookTime: 37, amounts: ["600 g", "1 pièce", "4 gousses", "20 ml", "2 g", "500 g", "2 g", "1 g"] },
+  "Salade de riz au thon": { prepTime: 8, cookTime: 17, amounts: ["180 g", "120 g", "2 pièces", "80 g", "2 pièces", "15 ml", "1/2 pièce", "5 g"] },
+  "Curry de pois chiches et épinards": { prepTime: 10, cookTime: 20, amounts: ["240 g", "150 g", "200 ml", "200 g", "1 pièce", "2 gousses", "8 g", "150 g"] },
+  "Gratin de brocoli": { prepTime: 13, cookTime: 27, amounts: ["500 g", "200 ml", "20 g", "20 g", "80 g", "1 g", "1 g"] },
+  "Poulet au gingembre et soja": { prepTime: 10, cookTime: 20, amounts: ["400 g", "15 g", "20 ml", "2 gousses", "15 g", "10 ml", "180 g", "1 pièce"] },
+  "Soupe de pois cassés": { prepTime: 15, cookTime: 30, amounts: ["200 g", "1 pièce", "1 pièce", "2 gousses", "750 ml", "1 pièce", "2 g", "1 g"] },
+  "Salade de quinoa aux légumes": { prepTime: 8, cookTime: 17, amounts: ["150 g", "1 pièce", "1 pièce", "2 pièces", "1/2 pièce", "1/2 pièce", "15 ml", "5 g"] },
+  "Pâtes au saumon et crème": { prepTime: 8, cookTime: 17, amounts: ["180 g", "250 g", "100 ml", "1 pièce", "2 gousses", "5 g", "2 g", "1 g"] },
+  "Gratin de pommes de terre au fromage": { prepTime: 16, cookTime: 34, amounts: ["600 g", "150 ml", "30 g", "100 g", "2 gousses", "1 g", "1 g"] },
+  "Soupe de tomates rôtis": { prepTime: 13, cookTime: 27, amounts: ["600 g", "1 pièce", "3 gousses", "500 ml", "15 ml", "10 g", "2 g", "1 g"] },
+  "Poulet au curry rouge": { prepTime: 11, cookTime: 24, amounts: ["400 g", "20 g", "200 ml", "1 pièce", "10 g", "150 g", "10 ml"] },
+  "Salade de chou et carottes": { prepTime: 5, cookTime: 10, amounts: ["200 g", "2 pièces", "15 ml", "15 ml", "15 g", "10 g", "2 g", "1 g"] },
+  "Riz au lait à la cannelle": { prepTime: 13, cookTime: 27, amounts: ["150 g", "500 ml", "40 g", "2 g", "2 ml"] },
+  "Muffins au chocolat": { prepTime: 10, cookTime: 20, amounts: ["180 g", "40 g", "120 g", "2 pièces", "120 ml", "60 g", "6 g", "100 g"] },
 };
 
 RECIPES_DB.forEach(recipe => {
