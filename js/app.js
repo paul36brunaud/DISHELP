@@ -2,6 +2,27 @@
 const buttons = document.querySelectorAll(".menu-btn");
 const content = document.getElementById("content");
 
+function updateBackToTop() {
+  const button = document.getElementById("back-to-top");
+  if (!button) return;
+  const scrollPosition = Math.max(window.scrollY, document.documentElement.scrollTop, content?.scrollTop || 0);
+  button.hidden = scrollPosition < 320
+    || document.body.classList.contains("menu-open")
+    || document.body.classList.contains("modal-open");
+}
+
+function initBackToTop() {
+  const button = document.getElementById("back-to-top");
+  if (!button) return;
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  content?.addEventListener("scroll", updateBackToTop, { passive: true });
+  button.addEventListener("click", () => {
+    content?.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  updateBackToTop();
+}
+
 // --- Données stockées ---
 function safeParse(key) {
   try {
@@ -160,6 +181,8 @@ function showPage(target, filter = null) {
   }
 
   content.innerHTML = pages[target] || "<p>Page introuvable.</p>";
+  content.scrollTop = 0;
+  window.scrollTo(0, 0);
 
   if (target === "recipes" && filterButton) {
     document.querySelector(".recipe-heading")?.append(filterButton);
@@ -195,6 +218,7 @@ function showPage(target, filter = null) {
     renderRecipes(currentRecipeFilter);
   }
   if (target === "home") renderHomeDailyMenu();
+  updateBackToTop();
 
   const toggleBtn = document.getElementById("toggleBtn");
   const sideMenu = document.getElementById("menu");
@@ -244,10 +268,12 @@ function renderHomeDailyMenu() {
       <div class="home-daily-card-top">
         <span class="home-daily-badge">Recette du jour</span>
         <span class="home-daily-time">⏱ ${menu.recipe.time} min</span>
+        <span class="home-daily-time">${formatDifficulty(menu.recipe)}</span>
         <span class="home-daily-servings">Pour ${people} personnes</span>
         <span class="home-daily-time">Budget estimé : ${estimatedCost.toFixed(2).replace(".", ",")} €</span>
       </div>
       <h3>${menu.recipe.name}</h3>
+      ${renderAllergenWarning(menu.recipe)}
       <p class="home-daily-ingredients">${menu.recipe.ingredients.join(", ")}</p>
       <div class="home-daily-actions">
         <button type="button" class="home-daily-view">Voir la recette du jour</button>
@@ -285,9 +311,10 @@ function renderRecipeModal(recipe) {
         <span>Préparation : ${recipe.prepTime} min</span>
         <span>Cuisson : ${recipe.cookTime} min</span>
         <span>Total : ${recipe.time} min</span>
-        <span>${formatDifficulty(recipe)}</span>
+        ${formatDifficultyStars(recipe)}
         <span id="modalPeopleMeta">Pour ${initialPeople} personnes</span>
       </div>
+      ${renderAllergenWarning(recipe)}
       <div class="recipe-servings-control">
         <label for="modalPeopleRange">Nombre de personnes</label>
         <div class="recipe-servings-input">
@@ -472,10 +499,21 @@ function renderShoppingList() {
 }
 
 function formatDifficulty(recipe) {
-  if (!recipe || typeof recipe.time !== "number") return "Difficulté inconnue";
-  if (recipe.time <= 15) return "Facile";
-  if (recipe.time <= 30) return "Moyen";
+  const difficulty = getRecipeDifficulty(recipe);
+  if (difficulty <= 2) return "Facile";
+  if (difficulty === 3) return "Moyen";
   return "Difficile";
+}
+
+function formatDifficultyStars(recipe) {
+  const difficulty = getRecipeDifficulty(recipe);
+  return `<span class="recipe-difficulty-stars" role="img" aria-label="Difficulté : ${difficulty} sur 5">${[1, 2, 3, 4, 5].map(level => `<span class="difficulty-star ${level <= difficulty ? "active" : ""}" aria-hidden="true">★</span>`).join("")}</span>`;
+}
+
+function renderAllergenWarning(recipe) {
+  const allergens = getRecipeAllergenWarnings(recipe);
+  if (!allergens.length) return "";
+  return `<p class="allergen-warning" role="note"><span aria-hidden="true">⚠️</span> Contient les allergènes de ton profil : ${allergens.join(", ")}</p>`;
 }
 
 function formatRegime(recipe) {
@@ -686,6 +724,7 @@ function renderFavorites() {
                   <span>Pour ${getBurgerSettings().people} pers.</span>
                 </div>
               ` : ""}
+              ${recipe ? renderAllergenWarning(recipe) : ""}
               <div class="recipe-tags">
                 ${(recipe?.tags || [fav.description || "Favori"]).map(tag => `<span class="recipe-tag">${tag}</span>`).join("")}
               </div>
@@ -777,10 +816,13 @@ function getEstimatedRecipeCost(recipe, people = 2) {
 }
 
 function getRecipeDifficulty(recipe) {
-  if (Number.isFinite(recipe.difficulty)) return recipe.difficulty;
+  if (!recipe) return 3;
+  if (Number.isFinite(recipe.difficulty)) return Math.max(1, Math.min(5, Math.round(recipe.difficulty)));
   if (recipe.time <= 15) return 1;
-  if (recipe.time <= 30) return 2;
-  return 3;
+  if (recipe.time <= 25) return 2;
+  if (recipe.time <= 35) return 3;
+  if (recipe.time <= 50) return 4;
+  return 5;
 }
 
 function getPreferredFoodMatchCount(recipe) {
@@ -789,7 +831,7 @@ function getPreferredFoodMatchCount(recipe) {
   return preferredFoods.filter(food => ingredients.has(canonicalIngredientName(food))).length;
 }
 
-function recipeMatchesAllergens(recipe, selectedAllergens) {
+function getRecipeAllergenWarnings(recipe, selectedAllergens = safeParse("dishelp_allergens")) {
   const normalizedAllergens = selectedAllergens.map(normalizeRecipeText);
   const aliases = {
     ble: ["ble", "gluten"],
@@ -812,13 +854,19 @@ function recipeMatchesAllergens(recipe, selectedAllergens) {
   const recipeAllergens = (recipe.allergens || []).map(normalizeRecipeText);
   const recipeIngredients = (recipe.ingredients || []).map(normalizeRecipeText);
 
-  return !normalizedAllergens.some(allergen => {
+  return normalizedAllergens.flatMap((allergen, index) => {
     const allergenNames = aliases[allergen] || [allergen];
-    if (allergenNames.some(name => recipeAllergens.includes(name))) return true;
+    if (allergenNames.some(name => recipeAllergens.includes(name))) return [selectedAllergens[index]];
     const pattern = ingredientPatterns[allergen];
     const isPlantMilk = ingredient => /lait de (amande|soja|coco|riz|avoine)|boisson vegetale/.test(ingredient);
-    return Boolean(pattern && recipeIngredients.some(ingredient => !isPlantMilk(ingredient) && pattern.test(ingredient)));
+    return pattern && recipeIngredients.some(ingredient => !isPlantMilk(ingredient) && pattern.test(ingredient))
+      ? [selectedAllergens[index]]
+      : [];
   });
+}
+
+function recipeMatchesAllergens(recipe, selectedAllergens) {
+  return getRecipeAllergenWarnings(recipe, selectedAllergens).length === 0;
 }
 
 function containsAnimalProduct(ingredients, pattern) {
@@ -959,6 +1007,7 @@ function renderRecipes(filter = null) {
             <span>${settings.people} pers.</span>
               <span>Estimé : ${recipe.estimatedCostPerPerson.toFixed(2).replace(".", ",")} € / pers.</span>
           </div>
+          ${renderAllergenWarning(recipe)}
           <div class="recipe-tags">${(recipe.tags || []).slice(0, 3).map(tag => `<span class="recipe-tag">${tag}</span>`).join("")}</div>
             ${(() => { const status = getPantryStatus(recipe); return `<p class="pantry-match pantry-status-${status.kind}">${status.label}</p>`; })()}
         </div>
@@ -1154,6 +1203,7 @@ function initProfile() {
     fruitInput.value = "";
     localStorage.setItem("dishelp_fruitList", JSON.stringify(fruitList));
     renderFruitList();
+    refreshVisibleSuggestions();
   });
 
   addVegBtn.addEventListener("click", () => {
@@ -1163,6 +1213,7 @@ function initProfile() {
     vegInput.value = "";
     localStorage.setItem("dishelp_vegList", JSON.stringify(vegList));
     renderVegList();
+    refreshVisibleSuggestions();
   });
 
   fruitListBox.addEventListener("click", (e) => {
@@ -1171,6 +1222,7 @@ function initProfile() {
       fruitList.splice(i, 1);
       localStorage.setItem("dishelp_fruitList", JSON.stringify(fruitList));
       renderFruitList();
+      refreshVisibleSuggestions();
     }
   });
 
@@ -1180,6 +1232,7 @@ function initProfile() {
       vegList.splice(i, 1);
       localStorage.setItem("dishelp_vegList", JSON.stringify(vegList));
       renderVegList();
+      refreshVisibleSuggestions();
     }
   });
 
@@ -1248,6 +1301,7 @@ function saveProfile(event) {
 
 // --- Initialisation ---
 document.addEventListener("DOMContentLoaded", () => {
+  initBackToTop();
   showPage("home");
 
   buttons.forEach(btn => {

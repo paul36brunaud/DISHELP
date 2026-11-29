@@ -20,6 +20,9 @@
   /* Ombres */
   --shadow-light: rgba(0,0,0,0.08);
   --shadow-strong: rgba(0,0,0,0.15);
+  --warning-text: #8f351f;
+  --warning-bg: rgba(185, 70, 42, 0.12);
+  --warning-border: #b7472c;
 }
 
 *,
@@ -40,6 +43,9 @@
 
     --shadow-light: rgba(0,0,0,0.25);
     --shadow-strong: rgba(0,0,0,0.4);
+    --warning-text: #ffb4a1;
+    --warning-bg: rgba(160, 50, 30, 0.18);
+    --warning-border: #ff8c70;
   }
 
   .recipe-card {
@@ -476,14 +482,12 @@ select {
   padding: 1rem 1.4rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
   box-shadow: 0 8px 18px rgba(76, 175, 108, 0.08);
 }
 
 .recipe-open-btn:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 1);
-  box-shadow: 0 12px 22px rgba(76, 175, 108, 0.16);
+  transform: scale(1.03);
 }
 
 .recipe-open-btn:active {
@@ -521,6 +525,41 @@ select {
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--bg);
+}
+
+.recipe-difficulty-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  white-space: nowrap;
+}
+
+.recipe-difficulty-stars .difficulty-star {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted-text);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.recipe-difficulty-stars .difficulty-star.active {
+  color: var(--yellow-star);
+}
+
+.allergen-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0.65rem 0;
+  padding: 0.65rem 0.75rem;
+  border-left: 3px solid var(--warning-border);
+  border-radius: 4px;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .recipe-tags {
@@ -589,7 +628,7 @@ select {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.recipe-card button:hover {
+.recipe-card button:not(.recipe-open-btn):hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 14px rgba(76, 175, 108, 0.2);
 }
@@ -786,6 +825,15 @@ body.modal-open #toggleBtn {
   border-radius: 14px;
   font-size: 0.95rem;
   font-weight: 600;
+}
+
+.recipe-detail-meta .recipe-difficulty-stars,
+.recipe-detail-meta .recipe-difficulty-stars .difficulty-star {
+  background: transparent;
+}
+
+.recipe-detail-meta .recipe-difficulty-stars .difficulty-star {
+  padding: 0;
 }
 
 .recipe-detail-pill {
@@ -2003,6 +2051,36 @@ button,
 #add-ing,
 .add-small {
   transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.back-to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.25rem);
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--primary-green);
+  border-radius: 10px;
+  background: var(--white-pure);
+  color: var(--primary-green);
+  font-size: 1.65rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px var(--shadow-strong);
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+.back-to-top:hover {
+  transform: scale(1.05);
+  background: var(--primary-green);
+  color: white;
 }
 
 .install-app {
